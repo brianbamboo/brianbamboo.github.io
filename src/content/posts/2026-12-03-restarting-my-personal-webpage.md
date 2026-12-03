@@ -151,4 +151,6 @@ This is not implemented on my blog. Maybe in the future.
 
 ## Github workflows
 
-So there's this weird file called `deploy.yml`, and I've never used it before to build my webpage in the past. *What is it?*
+So there's this weird file called `deploy.yml`, and I've never used it before to build my webpage in the past. *What is it?* 
+
+This is a Github configuration that tells Github to listen for the trigger in the file (in our case, a push to `main`) and run the workflow. It will then checkout and build the repository with Astro, resulting into a compiled build artifact. Then, it will deploy that build artifact to GitHub Pages. However, note that one last setting is needed on the Github Pages config site, which is to point Github Pages to use Github Actions as its source. If this is not enabled, Github Pages will ignore the deployment of the build artifact and serve the website directly from the repo root.
