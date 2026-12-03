@@ -9,7 +9,7 @@ draft: false
 ## Motivation 
 So this is my first post after the obligatory 'Hello World' post. I haven't updated this personal webpage in a while (Github says the last time was 2021!). 
 
-I was laid off recently from my job as an Analytics Engineer at Netflix, and after spending a bit of time feeling listless about getting back into the workforce, I decided to take an intentional sabbatical or rather, break from work, at least for six months, to pursue some personal goals and interests of mine. Through that, I'm hoping to renew my sense of excitement and purpose about what I want to do for work and why.
+I was laid off recently from my job as an Analytics Engineer at Netflix, and after spending a bit of time feeling listless about getting back into the workforce, I decided to take an intentional sabbatical or rather, break from work, at least for two months (more like three, to be honest), to pursue some personal goals and interests of mine. Through that, I'm hoping to renew my sense of excitement and purpose about what I want to do for work and why.
 
 As part of this sabbatical, I thought it would be worth restarting my personal webpage, for a few reasons, both personal and practical:
 
