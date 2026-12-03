@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const formattedDate = post.data.date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<article class="post-card">
+  <h3>
+    <a href={`${base}/posts/${post.id}`}>{post.data.title}</a>
+  </h3>
+  <p class="meta">
+    <time datetime={post.data.date.toISOString()}>{formattedDate}</time>
+    {post.data.tags.length > 0 && ` · ${post.data.tags.join(', ')}`}
+  </p>
+  {post.data.description && <p class="description">{post.data.description}</p>}
+</article>
+
+<style>
+  .post-card {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  }
+
+  .post-card:last-child {
+    border-bottom: none;
+  }
+
+  h3 {
+    margin: 0 0 0.25rem 0;
+  }
+
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .description {
+    margin: 0;
+  }
+</style>
