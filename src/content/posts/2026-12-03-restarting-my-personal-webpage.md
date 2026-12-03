@@ -144,7 +144,7 @@ This is where actual post content lives. Self-explanatory - most of how it's use
 ### public/
 This is a special folder in an Astro repo for static files that are copied straight into the final website untouched. Astro also includes a default `favicon.ico` and `favicon.svg` that serve as the website icon for different resolutions (SVG for high-res, `.ico` for the fallback). For now I'll just keep the Astro default icon, but this is what I'd update in the future if I wanted.
 
-### tags /
+### tags/
 This is not implemented on my blog. Maybe in the future.
 
 ### Other files
