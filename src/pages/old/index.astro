@@ -12,21 +12,51 @@ const legacyVersions = [
   { id: 'v1', date: 'Jul 2017' },
 ];
 ---
-<BaseLayout title="Home">
+<BaseLayout title="Time Traveler">
   <h1>Time Traveler</h1>
-  <p> I like to keep a page on my personal webpage that shows the evolution of the site through each major update I've taken it through. 
-  I think it allows you to better understand how I've grown as a web developer. The archives go way back to when this place was nothing
-  but black on white text and pictures and I was just learning how to use d3 in grad school (and having tons of fun!) I think it's a nice
-  time capsule, especially now that we're in the age of AI where a lot of the barriers to entry to web development are rapidly disappearing.</p>
+  <p>
+    I like to keep a page on my personal webpage that shows the evolution of the site through each major update I've taken it through. 
+    I think it allows you to better understand how I've grown as a web developer. The archives go way back to when this place was nothing
+    but black on white text and pictures and I was just learning how to use d3 in grad school (and having tons of fun!) I think it's a nice
+    time capsule, especially now that we're in the age of AI where a lot of the barriers to entry to web development are rapidly disappearing.
+  </p>
+  <p><i>Some of the content and links might be broken.</i></p>
 
   <h2>Previous Versions</h2>
-  <p>
+  <ul class="version-list">
     {legacyVersions.map((version) => (
-      <>
+      <li class="version-row">
         <a href={`${base}/old/${version.id}/index.html`}>{version.id.toUpperCase()}</a>
-        <span style="color: var(--muted);"> | {version.date}</span>
-        <br />
-      </>
+        <span class="divider"> | </span>
+        <span class="version-date">{version.date}</span>
+      </li>
     ))}
-  </p>
+  </ul>
 </BaseLayout>
+
+<style>
+  .version-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 6rem;
+  }
+
+  .version-row {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: baseline;
+    padding: 0.35rem 0;
+  }
+
+  .divider {
+    color: var(--muted);
+    padding: 0 0.6rem;
+  }
+
+  .version-date {
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+</style>
