@@ -21,24 +21,18 @@
         <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
 
         <!--custom stylesheet-->
-        <link rel="stylesheet" href="css/stylesheet.css">
-
-        <style>
-            body {
-                background-color: #FFF;
-            }
-        </style>
+        <link rel="stylesheet" href="css/stylesheet_memphis.css">
     </head>
     <body>
 
     <div class="container-fluid">
-
+		<br><br>
     	<div class="row">
     		<div class="col-sm-2">
     		</div>
     		<div class="col-sm-8">
 	    		<div class="text-center">
-	    			<h2>The Merger of Memphis City and Shelby County Schools<h2>
+	    			<h2>The Merger of Memphis City and Shelby County Schools</h2>
 	    			<h3><em>An Overview</em></h3>
 	    		</div>
 	    	</div>
@@ -81,7 +75,7 @@
                     </div>
                     <div class="text-center">
                     <h5>All Tax Rates, Shelby County, 2004 - 2016</h5>
-                    <svg width="800" height="200" id="taxsvg2"></svg>
+                    <svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid meet" id="taxsvg2" style="width: 100%; height: auto;"></svg>
                     </div>
 
                     <p>How much are property taxes in Shelby County and how have they changed over time? When talking about the abstract idea of "increasing taxes", I always wonder what the actual numbers are, and so I decided to look them up from the Shelby County Trustee's Office, which provides the rates from at least 2004 - present.</p>
@@ -112,11 +106,11 @@
                     <p>Seeking to pre-empt such a move, the MCS school board voted to surrender their charter.</p>
     				
                     </p>
-
+					<br><br>
     				<div id="svg2" class="text-center">
                     <h5>Shelby County Education Fund Breakdown</h5>	
-                    
     				</div>
+					<br><br>
 
                     <h4>My Thoughts and Reflections</h4>
                     <p>This project was pretty illuminating for me. I was able to spend some time researching the circumstances surrounding the SCS-MCS merger de-merger and my opinions on the situation were changed.</p>
@@ -137,7 +131,7 @@
 
                     <p>In the end, I don't believe that the merger-de-merger had a positive effect on Memphis City Schools or Shelby County Schools. I believe that it only hurt what little trust there existed previously between Memphis and the municipalities, and didn't improve the situation in any way.</p>
 
-                    <p>I suppose the reason that the MCS school board voted in favor of the merger was because of a lack of trust in the first place. But notably, the aggression of the charter surrender vote </p>
+                    <!-- <p>I suppose the reason that the MCS school board voted in favor of the merger was because of a lack of trust in the first place. But notably, the aggression of the charter surrender vote </p> -->
 
     				<h4>Sources</h4>
 
@@ -206,9 +200,11 @@
 			.tickFormat(d3.format("d"));
 
     	var taxsvg = d3.select("#taxsvg")
-    		.append("svg")
-    		.attr("width", wtax)
-    		.attr("height", htax);
+			.append("svg")
+			.attr("viewBox", "0 0 " + wtax + " " + htax)
+			.attr("preserveAspectRatio", "xMidYMid meet")
+			.style("width", "100%")
+			.style("height", "auto");
 
     	taxsvg.selectAll("rect")
     		.data(scstaxrate, function(d) {
@@ -242,10 +238,10 @@
     	var h = 200;
 
     	var svg = d3.select("#taxsvg2"),
-            margin = {top:20, right:20, bottom:30, left:40},
-            width = +svg.attr("width") - margin.left - margin.right,
-            height = +svg.attr("height") - margin.top - margin.bottom,
-            g = svg.append("g").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+			margin = { top: 20, right: 20, bottom: 30, left: 40 },
+			width = 800 - margin.left - margin.right,
+			height = 200 - margin.top - margin.bottom,
+			g = svg.append("g").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
 
         var dataset;
 
