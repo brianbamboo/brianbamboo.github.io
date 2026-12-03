@@ -2,7 +2,9 @@
 import BaseLayout from './BaseLayout.astro';
 
 const props = Astro.props.frontmatter ?? Astro.props;
-const { title, date, description, tags = [] } = props;
+const { title, date, description, tags = [], headings = [] } = props;
+
+const tocHeadings = headings.filter((h) => h.depth === 2);
 
 const parsedDate = date ? new Date(date) : null;
 const isValidDate = parsedDate && !Number.isNaN(parsedDate.getTime());
@@ -27,6 +29,62 @@ const formattedDate = isValidDate
         {tags.length > 0 && tags.join(', ')}
       </p>
     )}
+    {tocHeadings.length > 0 && (
+      <aside class="toc" aria-label="Table of contents">
+        <h2 class="toc-title">Contents</h2>
+        <ul>
+          {tocHeadings.map((heading) => (
+            <li>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
     <slot />
   </article>
 </BaseLayout>
+
+<style>
+  .toc h2 {
+    margin-top: 0;
+    margin-bottom: 0.4rem;
+    font-size: 1.1rem; /* Optional: keeps it proportional inside the box */
+  }
+
+  .toc {
+    margin: 1.5rem 0;
+    padding: 0.6rem 1rem 0.8rem 1rem;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 6px;
+  }
+
+  .toc ul {
+    columns: 2;
+    column-gap: 2rem;
+    margin: 0.5rem 0 0 0;
+    padding-left: 1.25rem;
+  }
+
+  .toc li {
+    break-inside: avoid; /* Prevents a wrapped heading from splitting across columns */
+    margin-bottom: 0.0rem;
+  }
+
+  .toc a {
+    color: var(--link, #0066cc);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .toc a:hover {
+    opacity: 0.8;
+  }
+
+  /* Collapses back to 1 column on narrow mobile screens */
+  @media (max-width: 600px) {
+    .toc ul {
+      columns: 1;
+    }
+  }
+</style>
