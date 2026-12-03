@@ -1,5 +1,11 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  site: 'https://brianbamboo.github.io',
+  markdown: {
+    shikiConfig: {
+      theme: 'dracula',
+      wrap: true, // Wraps long lines automatically instead of scrolling horizontally
+    },
+  },
+});
