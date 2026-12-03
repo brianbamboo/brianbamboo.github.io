@@ -93,7 +93,7 @@ my-blog/
 └── README.md
 ```
 
-**What is Astro?**
+### What is Astro?
 
 Astro is a web-based framework that excels at content collections (e.g. blogs) and Markdown that require minimal JavaScript which is exactly what I want! It was first released to the public in June 2021 so it's still *relatively* new (and was extremely new as of the time I last updated this webpage.)
 
