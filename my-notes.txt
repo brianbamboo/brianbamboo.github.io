@@ -5,3 +5,4 @@ v2 was created july 2017 using bootstrap.
 v3 was created july 2017 using bootstrap.
 v4 updated design and star effect.
 v5 added angular.js.
+v6 was me just taking down the site and resting it for a bit.
