@@ -57,7 +57,7 @@ Even though we break them down separately to clarify what each does, in practice
 
 ## Astro
 
-After re-installing Node and `npm`, I then created a new Astro project using `npm create astro@latest .` - technically, because this repo wasn't, I initialized the scaffolding in a separate folder and then brought it over to the first folder.
+After re-installing Node and `npm`, I then created a new Astro project using `npm create astro@latest .` - technically, because this repo wasn't empty, I initialized the scaffolding in a separate folder and then brought it over to the root folder.
 
 Gemini then provided me a shell script to build out a repo skeleton, which I'll copy here:
 ```
@@ -102,6 +102,8 @@ Directory for CSS stylesheets. Self-explanatory, I think.
 ### components/
 This is the directory for reusable Astro components - this repo is initiated with a Header and Footer Astro component. From what I can tell, Astro components are just reusable stubs that you can import into layouts. In our case, `BaseLayout.astro` imports both the Header and Footer components so that all layouts that utilize `BaseLayout` will automatically come with a Header and Footer.
 
+- **PostCard.astro** - I thought it was worth reflecting on this one for a bit, as it's a bit more interesting. It starts by defining expected inputs for this component (it expects a `CollectionEntry<'posts'>` item passed in via the post `prop`). It then provides a template to format the contents of `post` into a reusable `PostCard` component.
+
 ### layouts/
 This is the directory for reusable layouts - each page leverages a particular Astro layout defined in this directory. Layouts can also embed properties of other layouts (reusability). In our case, we start with a `BaseLayout` and then we scaffold a `PostLayout` on top of it (we utilize `BaseLayout` *within* `PostLayout`). Some more details on either of those:
 
@@ -128,12 +130,18 @@ You can think of this as basically the sitemap - index.astro is loaded if no add
 
 - **posts/** -
 
-    - **index.astro** - Same as the above `index.astro`, just slightly different content.
+    - **index.astro** - Same as the above `index.astro`, just slightly different content. Also, instead of mapping `posts` to a series of `<li>` bullet points, we map them to a series of `PostCard` components for more detailed styling (and pass in each item via the `post` prop as required).
 
     - **[slug].astro** - Remember that `content.config.ts` earlier? This is where it comes in handy. This file starts by loading the `posts` collection of objects, which again contain all of the information from our Markdown files in `content/posts` by definition. This is done using a special `getStaticPaths` function, which is run once for the dynamic Astro file (we know it is dynamic because of the bracketed variable `[slug]`). After `getStaticPaths` is run, the remainder of the file runs in a loop for every object in the loaded collection. Therefore, we basically render the posts one-by-one as they are loaded, injecting the `post.id` into the `[slug]` variable. Note that `[slug]` is not a special keyword - it only needs to match the name of the inserted param so it works correctly.
 
 ### content/
 This is where actual post content lives. Self-explanatory - most of how it's used is explained in the `content.config.js` and `[slug].astro` sections above. But I do all of my typing here!
+
+### public/
+This is a special folder in an Astro repo for static files that are copied straight into the final website untouched. Astro also includes a default `favicon.ico` and `favicon.svg` that serve as the website icon for different resolutions (SVG for high-res, `.ico` for the fallback). For now I'll just keep the Astro default icon, but this is what I'd update in the future if I wanted.
+
+### tags /
+This is not implemented on my blog. Maybe in the future.
 
 ### Other files
 
