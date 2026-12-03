@@ -1,6 +1,6 @@
 ---
 title: "Restarting my personal webpage"
-date: 2026-12-03
+date: 2026-12-03T12:00:00
 description: "A quick post about how this new webpage is set up."
 tags: ["meta"]
 draft: false
@@ -40,7 +40,7 @@ can you walk me through creating this structure step by step
 
 after which it walked me step by step through the setup.
 
-### Node and `npm`
+## Node and `npm`
 
 I recently upgraded from an Intel-based Mac to Apple Silicon, so I first had to reinstall `node` via `brew install node`. This command installs both `node` and `npm`.
 
@@ -55,7 +55,7 @@ A recap of what both of these are:
 Even though we break them down separately to clarify what each does, in practice they act as a bundle - `npm` comes installed with Node automatically and runs on top of it, so you use them together as a single toolkit.
 
 
-### Astro
+## Astro
 
 After re-installing Node and `npm`, I then created a new Astro project using `npm create astro@latest .` - technically, because this repo wasn't, I initialized the scaffolding in a separate folder and then brought it over to the first folder.
 
@@ -88,10 +88,59 @@ my-blog/
 │   │   │   └── [tag].astro     # Optional filtered view by topic/tag
 │   │   └── about.md            # Static "About" page
 │   └── styles/
-│       └── global.css          # Typography, layout width, dark/light tokens
 ├── astro.config.mjs            # Site URL, Markdown plugins, integrations
 ├── package.json
 └── README.md
 ```
 
-###
+## What this repo includes
+
+### styles/
+
+Directory for CSS stylesheets. Self-explanatory, I think.
+
+### components/
+This is the directory for reusable Astro components - this repo is initiated with a Header and Footer Astro component. From what I can tell, Astro components are just reusable stubs that you can import into layouts. In our case, `BaseLayout.astro` imports both the Header and Footer components so that all layouts that utilize `BaseLayout` will automatically come with a Header and Footer.
+
+### layouts/
+This is the directory for reusable layouts - each page leverages a particular Astro layout defined in this directory. Layouts can also embed properties of other layouts (reusability). In our case, we start with a `BaseLayout` and then we scaffold a `PostLayout` on top of it (we utilize `BaseLayout` *within* `PostLayout`). Some more details on either of those:
+
+- **BaseLayout** - the base layout starts off by importing the Header/Footer components and also the global CSS stylesheet. It then defines expected inputs through `interface Props` - what this means is that if *any* Astro page using `BaseLayout` does not carry these properties, an error will be thrown. The `?` operator makes a property optional; otherwise it is required. It then sets fallback values for these two properties in the line:
+
+    ```
+    const { title, description = 'Personal blog and notes' } = Astro.props;
+    ```
+
+    Finally, it leaves a placeholder `<slot />` that tells Astro where to insert child HTML into this layout.
+
+- **PostLayout** - the header is just about imports and properties, again, along with property validation. In this specific case, we also import `Astro.props.frontmatter` which is the Markdown header in `.md` files. On the other hand, `Astro.props` are set in `.astro` or `.mdx` files. It builds reusable scaffolding with the properties `title` and `description` as well `BaseLayout`, and then it leaves a `<slot />` again so that Astro know where to insert child HTML. 
+
+### content.config.js
+
+We're going to take a quick detour of directories to talk about this file, which is important for the next section.  This is a Typescript file (JS with typechecking) that enables use of Astro's **Content Collections** feature (`getCollection()`, automatic schema validation, and type-safe frontmatter). In our specific implementation, we define a `posts` Collection variable that gathers the markdown files that match the given pattern within the given folder path. We then run the frontmatter of each Markdown object in our collection through schema validation, which will throw an error if any headers are incorrectly defined. Finally, we make the `posts` Collection object available in the `collections` variable so we can later access it through the Astro function `getCollection('posts')`.
+
+### pages/
+You can think of this as basically the sitemap - index.astro is loaded if no additional path is provided.
+
+- **index.astro** - You can *basically* think of an `astro` file as a fancy HTML file. It contains a special header where JS is imported and executed, and then it also contains the core HTML where you can *also* execute JS if needed. Note that all of the inline JS in an Astro file runs on the server **at build-time** (remember all that stuff about about Node helping convert JS and all the other stuff into a fully web-browser compatible HTML format? This is where that happens). If we want JS to run in the browser, we still have to use `<script>` tags just like we would do in plain old vanilla HTML. 
+
+- **about.md** - Just a cute little Markdown file that contains frontmatter. Because it's not a directory it renders at `<base-URL>/about`.
+
+- **posts/** -
+
+    - **index.astro** - Same as the above `index.astro`, just slightly different content.
+
+    - **[slug].astro** - Remember that `content.config.ts` earlier? This is where it comes in handy. This file starts by loading the `posts` collection of objects, which again contain all of the information from our Markdown files in `content/posts` by definition. This is done using a special `getStaticPaths` function, which is run once for the dynamic Astro file (we know it is dynamic because of the bracketed variable `[slug]`). After `getStaticPaths` is run, the remainder of the file runs in a loop for every object in the loaded collection. Therefore, we basically render the posts one-by-one as they are loaded, injecting the `post.id` into the `[slug]` variable. Note that `[slug]` is not a special keyword - it only needs to match the name of the inserted param so it works correctly.
+
+### content/
+This is where actual post content lives. Self-explanatory - most of how it's used is explained in the `content.config.js` and `[slug].astro` sections above. But I do all of my typing here!
+
+### Other files
+
+- **astro.config.mjs** - This is a Module Javascript file, and it contains the main Astro settings for our project. Currently this just contains my site URL so Astro can use it when URLs are generated and an additional Markdown configuration which is applied globally. Markdown settings live here because Markdown is compiled on the Astro `render` call, before layouts and CSS are applied.
+
+- **AGENTS.md** - There's a boilerplate `AGENTS.md` file included in Astro, which tells AI agents how to work in this repo. `AGENTS.md` is a convention supported by OpenAI, Google, Cursor, Github, and Astro; only Claude looks for the file `CLAUDE.md`, but usually folks will symlink the two to represent the same thing. I'm not working with Claude (and I'm not using agentic support to directly modify this website), so I probably won't worry about this for now.
+
+## Github workflows
+
+So there's this weird file called `deploy.yml`, and I've never used it before to build my webpage in the past. *What is it?*

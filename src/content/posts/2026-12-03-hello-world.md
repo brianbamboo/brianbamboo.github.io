@@ -1,6 +1,6 @@
 ---
 title: "Hello World"
-date: 2026-12-03
+date: 2026-12-03T11:00:00
 description: "First post in the new blog."
 tags: ["meta"]
 draft: false

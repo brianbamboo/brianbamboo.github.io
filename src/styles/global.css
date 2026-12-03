@@ -8,10 +8,11 @@
 
 body {
   font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.65;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--text);
   background: var(--bg);
-  max-width: 68ch;
+  max-width: 100ch;
   margin: 0 auto;
   padding: 2rem 1.25rem;
 }
