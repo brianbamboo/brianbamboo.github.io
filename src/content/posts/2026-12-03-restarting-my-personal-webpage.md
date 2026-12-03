@@ -93,6 +93,10 @@ my-blog/
 └── README.md
 ```
 
+**What is Astro?**
+
+Astro is a web-based framework that excels at content collections (e.g. blogs) and Markdown that require minimal JavaScript which is exactly what I want! It was first released to the public in June 2021 so it's still *relatively* new (and was extremely new as of the time I last updated this webpage.)
+
 ## What this repo includes
 
 ### styles/
@@ -154,3 +158,7 @@ This is not implemented on my blog. Maybe in the future.
 So there's this weird file called `deploy.yml`, and I've never used it before to build my webpage in the past. *What is it?* 
 
 This is a Github configuration that tells Github to listen for the trigger in the file (in our case, a push to `main`) and run the workflow. It will then checkout and build the repository with Astro, resulting into a compiled build artifact. Then, it will deploy that build artifact to GitHub Pages. However, note that one last setting is needed on the Github Pages config site, which is to point Github Pages to use Github Actions as its source. If this is not enabled, Github Pages will ignore the deployment of the build artifact and serve the website directly from the repo root.
+
+## Conclusion
+
+Okay, well I think I've explained how this website now is setup sufficiently. Hopefully the next time I update it it's not another 5+ years, but at the rate technology is progressing, who knows?
