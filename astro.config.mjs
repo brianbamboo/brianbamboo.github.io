@@ -7,5 +7,6 @@ export default defineConfig({
       theme: 'dracula',
       wrap: true, // Wraps long lines automatically instead of scrolling horizontally
     },
+    remarkPlugins: [remarkWordCount],
   },
 });
