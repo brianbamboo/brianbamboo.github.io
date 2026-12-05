@@ -58,3 +58,36 @@ pre {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.875em;
 }
+
+/* 1. Prompt box */
+.prompt-box {
+  background: rgba(128, 128, 128, 0.08);
+  border-left: 4px solid #6b7280;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  border-radius: 0.375rem;
+}
+
+/* 2. Your writing area (clean, main focal point) */
+.writing-section {
+  margin: 2rem 0;
+}
+
+/* 3. Gemini review box */
+.review-box {
+  background: rgba(59, 130, 246, 0.07);
+  border-left: 4px solid #3b82f6;
+  padding: 1rem 1.25rem;
+  margin: 2rem 0;
+  border-radius: 0.375rem;
+}
+
+.box-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 0.5rem;
+}
