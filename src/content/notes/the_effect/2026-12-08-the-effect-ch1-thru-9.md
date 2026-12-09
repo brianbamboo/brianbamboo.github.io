@@ -100,6 +100,52 @@ The benefit of a causal diagram is it produces **testable implications**. For ex
 
 ### Chapter 8 - Causal Paths and Closing Back Doors
 
+*Causal path* - the set of arrows and nodes you pass when going from one variable to another on a causal diagram.
 
+After identifying all the paths on your causal diagram, you should be able to categorize them as *Good Paths* and *Bad Paths*.
+
+- Good Paths - the reasons why the treatment and outcome variables are related that you think should "count" for your research question
+- Bad Paths - the reasons/paths that shouldn't count; the alternate explanations
+
+Usually, paths where arrows face away from treatment are good paths or "front door paths", and paths where at least one arrow faces toward treatment are "back door paths". However, this depends on the scope of your research question. There are cases in which limiting the scope of your research question means that certain "front door paths" are "bad" or "indirect" effects.
+
+Treatment -> Outcome represents a direct effect.
+Treatment -> $Z$ -> Outcome represents an indirect effect.
+
+**How do we close a back door path**? We eliminate variation in at least one of the variables on that path.
+
+*If we can control for at least one variable on all of the Bad Paths* (closing them off), then we have made our research question identifiable.
+
+*Colliders* - a collider is a variable in a causal path that has two set of arrows pointing at it. It's a feature of a particular path, not a particular variable. 
+
+- Paths with colliders on them are automatically closed.
+- When you control for a collider, the closed path opens up, unless you control for *another* variable on the path with the controlled collider.
+
+You can also use causal diagrams to run **placebo tests** to understand if your model is correctly specified. This can be done with any two variables on your diagram. You can see what relationships your causal diagram implies should be zero, and then check if that correlation is zero or near-zero in your data.
+
+The seriousness of a placebo test failure is related to the relevance to your research question as well as the magnitude of the failure - if the relationship is strong but is supposed to be zero, this is a bigger problem than a near-zero but non-zero relationship.
 
 ### Chapter 9 - Finding Front Doors
+
+It is **really hard** to close All the Back Doors. An alternate approach is to not worry about identifying and closing **all** the back doors, but just focus on **isolating the front doors**.
+
+*How?* The idea is that we can partition the variation in Treatment. The cleanest application of this approach is the **randomized controlled experiment**. These work because they create a form of variation in treatment that *has no back doors*. By definition, randomization creates a treatment assignment (variation) that is unrelated to any other variable.
+
+Side-note: Are randomized controlled experiments reliable? Could knowing you are a part of an experiment change your behavior? It's an interesting thought experiment.
+
+Side-note #2: Like all experiments, the experiment population must be representative of the broader population in order to generalize. Depending on your research question, this may be a strong assumption.
+
+**Natural experiment** - a real-world setting in which some type of randomization has been done for us. Examples: charter school lotteries; lottery winners - randomization exists; it just might not be defined by the researcher.
+
+*How do we determine if randomization exists*?
+
+We need to find a *source of exogeneous variation*. **Exogeneous** means that there is no other variable in our data generating process that is generating it. In an RCT, Treatment is *by definition* an exogeneous variable. However, exogeneous doesn't need to be *actually* random, it just needs to be *as good as* when it comes to our research question and our data-generating process.
+
+4 real differences between RCTs and natural experiments:
+
+- Backdoor can exist. They just need to be controlled for. 
+- People don't technically take part in an "experiment" - this data is just interpreted as if it were run as an experiment later.
+- Related to the above, we have no control over the population that participates in the natural experiment - and cannot automatically generalize for the non-participating population (without making some assumptions).
+- Natural experiments will never be "true" randomization - you will still need to state your assumptions and think about plausibility.
+
+*What is the front door method*? If we can identify a mediator $M$ that lies on the causal path between Treatment and Outcome and only drives Outcome through Treatment, then we can estimate the effect of Treatment on $M$ and $M$ on outcome, controlling for treatment, in order to get the effecft of Treatment on Outcome without needing to close all the backdoor paths. However, using the front door method relies on the assumption that $M$ exists and fulfills the above criterion, which is apparently rare in practice.
