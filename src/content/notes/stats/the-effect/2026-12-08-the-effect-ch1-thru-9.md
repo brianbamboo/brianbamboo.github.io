@@ -3,7 +3,7 @@ title: "The Effect - Notes from Chapters 1 through 9"
 date: 2026-12-08T12:00:00
 description: "Notes from reading The Effect chapters 1 through 9."
 tags: ["reading", "notes"]
-draft: true
+draft: false
 ---
 
 ### Chapter 1 - 

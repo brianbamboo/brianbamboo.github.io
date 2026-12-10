@@ -28,7 +28,7 @@ for (const entry of allNotes) {
 }
 
 for (const key of Object.keys(grouped)) {
-  grouped[key].sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+  grouped[key].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 ---
 <BaseLayout title="Notes">
