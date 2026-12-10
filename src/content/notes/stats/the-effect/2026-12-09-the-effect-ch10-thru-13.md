@@ -6,7 +6,7 @@ tags: ["reading", "notes"]
 draft: false
 ---
 
-### Chapter 10 - Treatment Effects
+## Chapter 10 - Treatment Effects
 
 *Heterogeneous treatment effects*
 
@@ -101,7 +101,7 @@ The treatment effect you get isn't necessarily a choice you make. It's a consequ
 - Think about a treatment effect average that will match the intervention.
 - Again, the treatment effect average we are interested in depends on our research question - we are not just about the overall effect, but *who our effect is for*.
 
-### Chapter 11 - Causality with Less Modeling
+## Chapter 11 - Causality with Less Modeling
 
 *Fixed effects* - a method where individuals are observed multiple times, and a control for that individual is added. This controls for all individual variables that do not change over time.
 
@@ -131,7 +131,7 @@ Note: all assumptions are wrong at some level. Our concern is mainly whether or 
 
 Last note: if something is too good to true (sounds like it could never happen), that it probably is.
 
-### Chapter 12 - Opening the Toolbox
+## Chapter 12 - Opening the Toolbox
 
 Recap of how to use these methods:
 
@@ -142,7 +142,7 @@ Recap of how to use these methods:
 Notes on template research designs are in Chapters 16 through 20.
 
 
-### Chapter 13 - Regression
+## Chapter 13 - Regression
 
 For a one-predictor regression, the coefficient is $$\frac{Cov(X,Y)}{Var(X)}$$.
 
