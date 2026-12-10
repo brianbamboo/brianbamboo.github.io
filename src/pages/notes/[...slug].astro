@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('projects', ({ data }) => !data.draft);
+  const entries = await getCollection('notes', ({ data }) => !data.draft);
 
   return entries.map((entry) => ({
     params: { slug: entry.id },
@@ -16,16 +16,16 @@ const { Content, remarkPluginFrontmatter } = await render(entry);
 const wordCount = Number(remarkPluginFrontmatter?.wordCount ?? 0);
 ---
 <BaseLayout title={entry.data.title}>
-  <article class="project-entry">
+  <article class="note-entry">
     <h1>{entry.data.title}</h1>
-    <div id="project-content">
+    <div id="note-content">
       <Content />
     </div>
   </article>
 </BaseLayout>
 
 <script define:vars={{ wordCount }}>
-  const container = document.getElementById('project-content');
+  const container = document.getElementById('note-content');
   const writingSection = container?.querySelector('.writing-section');
 
   if (writingSection && wordCount > 0) {
