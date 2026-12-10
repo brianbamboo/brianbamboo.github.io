@@ -14,9 +14,9 @@ const posts = defineCollection({
   schema: entrySchema,
 });
 
-const projects = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
+const notes = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/notes' }),
   schema: entrySchema,
 });
 
-export const collections = { posts, projects };
+export const collections = { posts, notes };
