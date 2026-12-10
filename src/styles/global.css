@@ -128,6 +128,21 @@ pre {
   opacity: 0.65;
 }
 
+.note-entry h2 {
+  width: 100%;
+  margin-top: 3rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid currentColor;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+}
+
+/* Keep the very first chapter heading tight to the top */
+.note-entry h2:first-of-type {
+  margin-top: 1.5rem;
+}
+
 @media (max-width: 720px) {
   .notes-grid {
     grid-template-columns: 1fr;
