@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import { remarkWordCount } from './src/plugins/remark-word-count.mjs';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
   site: 'https://brianbamboo.github.io',
@@ -10,7 +12,8 @@ export default defineConfig({
         theme: 'dracula',
         wrap: true,
       },
-      remarkPlugins: [remarkWordCount],
+      remarkPlugins: [remarkWordCount, remarkMath],
+      rehypePlugins: [rehypeKatex],
     }),
   },
 });
