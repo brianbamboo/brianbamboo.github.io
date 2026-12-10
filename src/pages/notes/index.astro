@@ -6,27 +6,37 @@ const allNotes = await getCollection('notes', ({ data }) => !data.draft);
 
 const noteLabels: Record<string, string> = {
   spanish: 'Spanish Writing Practice',
-  'local-rag': 'Local RAG Experiments',
-  'stats-notes': 'Statistical Modeling & Causal Inference',
+  'stats/the-effect': 'The Effect',
 };
 
-const grouped = allNotes.reduce<Record<string, typeof allNotes>>((acc, entry) => {
-  const [category] = entry.id.split('/');
-  acc[category] ??= [];
-  acc[category].push(entry);
-  return acc;
-}, {});
+function getGroupKey(entryId: string): string | null {
+  if (entryId.startsWith('spanish/')) return 'spanish';
+  if (entryId.startsWith('stats/the-effect/')) return 'stats/the-effect';
+  return null;
+}
 
-for (const category of Object.keys(grouped)) {
-  grouped[category].sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+const grouped: Record<string, typeof allNotes> = {
+  spanish: [],
+  'stats/the-effect': [],
+};
+
+for (const entry of allNotes) {
+  const key = getGroupKey(entry.id);
+  if (key) {
+    grouped[key].push(entry);
+  }
+}
+
+for (const key of Object.keys(grouped)) {
+  grouped[key].sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
 }
 ---
 <BaseLayout title="Notes">
   <h1>Notes</h1>
 
-  {Object.entries(grouped).map(([category, entries]) => (
+  {Object.entries(grouped).map(([key, entries]) => (
     <section class="note-group">
-      <h2>{noteLabels[category] ?? category}</h2>
+      <h2>{noteLabels[key] ?? key}</h2>
       <ul class="note-post-list">
         {entries.map((entry) => {
           const formattedDate = entry.data.date.toLocaleDateString('en-US', {
