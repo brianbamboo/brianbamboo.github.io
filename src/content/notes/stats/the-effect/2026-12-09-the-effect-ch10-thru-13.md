@@ -32,7 +32,10 @@ There are many ways of definining types of treatment effect averages (to calcula
 **Average Treatment on the untreated (ATUT)** - measurement of the average treatment effect on the untreated.
 
 The following formula always holds:
-$$ATE = p \cdot ATT + (1 - p) \cdot ATUT$$
+
+$$
+ATE = p \cdot ATT + (1 - p) \cdot ATUT
+$$
 
 In an A/B test, $ATE = ATT = ATUT$ because randomization eliminates selection bias.
 
@@ -77,7 +80,9 @@ Note on demeaning:
 
 - It may seem like demeaning is great because it's always removing variance. However, when estimating the treatment effect, the effect on the coefficient standard error depends on the ratio of variance being removed in the outcome vs. variance being removed in the treatment. See the formula:
 
-$$\text{Variance }\hat{\beta}= \frac{\text{Residual Variance (Unexplained Noise in }Y)}{\text{Total Variation in Treatment }T} = \frac{\sigma^2}{\Sigma(T_i - \bar{T})^2}$$
+$$
+\text{Variance }\hat{\beta}= \frac{\text{Residual Variance (Unexplained Noise in }Y)}{\text{Total Variation in Treatment }T} = \frac{\sigma^2}{\Sigma(T_i - \bar{T})^2}
+$$
 
 - If group membership is weakly correlated with the treatment and strongly correlated with the outcome, SEs will shrink.
 - If group membership is strongly correlated with the treatment and weakly correlated with the outcome, SEs will increase.
@@ -141,14 +146,19 @@ Recap of how to use these methods:
 
 Notes on template research designs are in Chapters 16 through 20.
 
-
 ## Chapter 13 - Regression
 
-For a one-predictor regression, the coefficient is $$\frac{Cov(X,Y)}{Var(X)}$$.
+For a one-predictor regression, the coefficient is 
+
+$$
+\frac{Cov(X,Y)}{Var(X)}
+$$
 
 This formula can be extended naturally as well to multivariate regression:
 
-$$\hat{\beta}=(X^TX)^{-1}X^Ty$$
+$$
+\hat{\beta}=(X^TX)^{-1}X^Ty
+$$
 
 The first term represents the "inverse variance of X" and the second represents the "covariance of X and y". In this formulation the covariance matrix of X contains all the covariances between predictors as well. Note that there is an implicit $\frac{1}{n-1}$ term in both that cancels out, and that technically the matrices need to be centered, but with an intercept term in $X$ the arithmetic works out such that $\hat{\beta}$ is calculated as if they were centered.
 
@@ -163,7 +173,9 @@ Assumptions about the error term $\epsilon$:
 
 The standard error of the coefficient(s) $\beta$ is defined, in the single-predictor format, as:
 
-$$\sqrt{\sigma^2/(var(X)n)}$$
+$$
+\sqrt{\sigma^2/(var(X)n)}
+$$
 
 Based on these formulas, how can we shrink the standard error of the coefficients? We can:
 
@@ -183,7 +195,11 @@ On the other hand, if our goal is prediction and a variable adds little predicti
 
 Hypothesis testing is *not* about pinning down a true value or really determining "true" and "false". It's primarily about showing that **our data are unlikely to have originated from certain theoretical distributions.**
 
-t-statistic for a regression coefficient: $\hat{\beta}/se(\hat{\beta}) $
+t-statistic for a regression coefficient: 
+
+$$
+\hat{\beta}/se(\hat{\beta})
+$$
 
 **Things to remember about statistical significance:**
 
@@ -197,7 +213,7 @@ t-statistic for a regression coefficient: $\hat{\beta}/se(\hat{\beta}) $
 
 - These are typically weird because significance levels should be chosen pre-hoc. It's not really correct to interpret * as "less significant" than **, even though it does allow us to make statements about the probability that either data had been generated from a theoretical distribution. All this to say that the practice of comparing significance stars can be iffy.
 
-**$R^2$ and Adjusted $R^2**
+**$R^2$ and Adjusted $R^2$**
 
 - $R^2$ - measures the proportion of variance in the outcome explained by our predictors.
 - Adjusted $R^2$ - $R^2$, except controlled for the number of predictors that we have in our model - helps control against adding too many predictors that don't provide much explanatory value.
@@ -222,3 +238,7 @@ For causal inference, as long as we have included the factors that are related t
 
 - It represents the average value of the outcome when all covariates are zero. Of course, all covariates being zero could be a really weird (or implausible) set of values, depending on your dataset, so we can just think of it as a "baseline" for your regression, even if it may not be super interpretable.
 - If we want the intercept term to become more interpretable, one common approach is to mean-center continuous predictors. This will then make the intercept represent the average outcome at the "average" value of every predictor for the reference group (all categorical / dummy / binary variables = 0). That also might not make sense, but might make more sense - depends again on your dataset and your intended use case!
+
+$$
+testtest
+$$
