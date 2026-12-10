@@ -34,25 +34,27 @@ for (const key of Object.keys(grouped)) {
 <BaseLayout title="Notes">
   <h1>Notes</h1>
 
-  {Object.entries(grouped).map(([key, entries]) => (
-    <section class="note-group">
-      <h2>{noteLabels[key] ?? key}</h2>
-      <ul class="note-post-list">
-        {entries.map((entry) => {
-          const formattedDate = entry.data.date.toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-          });
+  <div class="notes-grid">
+    {Object.entries(grouped).map(([key, entries]) => (
+      <section class="note-group">
+        <h2>{noteLabels[key] ?? key}</h2>
+        <ul class="note-post-list">
+          {entries.map((entry) => {
+            const formattedDate = entry.data.date.toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+            });
 
-          return (
-            <li>
-              <a href={`/notes/${entry.id}`}>{entry.data.title}</a>
-              <span class="post-date"> — {formattedDate}</span>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  ))}
+            return (
+              <li>
+                <a href={`/notes/${entry.id}`}>{entry.data.title}</a>
+                <span class="post-date"> — {formattedDate}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
 </BaseLayout>
