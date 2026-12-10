@@ -91,3 +91,22 @@ pre {
   opacity: 0.75;
   margin-bottom: 0.5rem;
 }
+
+.project-group {
+  margin: 2rem 0;
+}
+
+.project-group h2 {
+  margin-bottom: 0.75rem;
+}
+
+.project-post-list {
+  list-style: disc;
+  padding-left: 1.5rem;
+  line-height: 1.8;
+}
+
+.project-post-list .post-date {
+  opacity: 0.65;
+  font-size: 0.9rem;
+}

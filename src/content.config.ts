@@ -4,7 +4,7 @@ import { glob } from 'astro/loaders';
 const entrySchema = z.object({
   title: z.string(),
   date: z.coerce.date(),
-  description: z.string(),
+  description: z.string().optional(),
   tags: z.array(z.string()).default([]),
   draft: z.boolean().default(false),
 });
@@ -14,9 +14,9 @@ const posts = defineCollection({
   schema: entrySchema,
 });
 
-const spanish = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/spanish' }),
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: entrySchema,
 });
 
-export const collections = { posts, spanish };
+export const collections = { posts, projects };

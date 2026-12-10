@@ -1,43 +1,37 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('spanish', ({ data }) => !data.draft);
+  const entries = await getCollection('projects', ({ data }) => !data.draft);
 
   return entries.map((entry) => ({
-    params: { slug: entry.data.slug ?? entry.id },
+    params: { slug: entry.id },
     props: { entry },
   }));
 }
 
 const { entry } = Astro.props;
 const { Content, remarkPluginFrontmatter } = await render(entry);
-const wordCount = remarkPluginFrontmatter.wordCount ?? 0;
+const wordCount = Number(remarkPluginFrontmatter?.wordCount ?? 0);
 ---
 <BaseLayout title={entry.data.title}>
-  <article class="spanish-entry">
+  <article class="project-entry">
     <h1>{entry.data.title}</h1>
-    <div id="spanish-content">
+    <div id="project-content">
       <Content />
     </div>
   </article>
 </BaseLayout>
 
 <script define:vars={{ wordCount }}>
-  const container = document.getElementById('spanish-content');
+  const container = document.getElementById('project-content');
   const writingSection = container?.querySelector('.writing-section');
-  const reviewBox = container?.querySelector('.review-box');
 
-  if (writingSection) {
+  if (writingSection && wordCount > 0) {
     const countEl = document.createElement('p');
     countEl.className = 'writing-word-count';
     countEl.innerHTML = `<strong>${wordCount} palabras</strong>`;
     writingSection.after(countEl);
-  } else if (reviewBox) {
-    const countEl = document.createElement('p');
-    countEl.className = 'writing-word-count';
-    countEl.innerHTML = `<strong>${wordCount} palabras</strong>`;
-    reviewBox.before(countEl);
   }
 </script>
