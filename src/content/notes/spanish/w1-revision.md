@@ -6,16 +6,6 @@ tags: ["spanish"]
 draft: false
 ---
 
-Cheat Sheet (Add up to 8 things)
-1. Atentamente
-2. Cultura laboral - cultura de trabajo, normas laborales
-3. Jóvenes - quienes inician su carrera; los recién graduados; los perfiles júnior, los trabajadores más jóvenes
-4. Oportunidad - ocasión, posibilidad, momento, chance, coyuntura (***)
-5. Beneficios - ventajas, aportaciones positivas, aspectos favorables
-6. Tiempo ahorrado / repercutir en
-7. Seniores es un anglicismo - usa veteranos o con mayor experiencia
-8. Llegar al siguiente nivel también es un anglicismo - usa ascender profesionalmente o progresar en sus carreras
-
 <aside class="prompt-box">
   <span class="box-label">Consigna / Prompt</span>
 
@@ -27,6 +17,19 @@ Escriba una carta al director del periódico en la que exprese su opinión sobre
 - Valorar el impacto del trabajo remoto en la cultura laboral actual.
 - Analizar qué ventajas o desventajas supone para quienes inician su carrera profesional.
 - Proponer medidas para equilibrar la flexibilidad laboral con la colaboración presencial.
+</aside>
+
+<aside class="cheat-sheet">
+  <span class="box-label">Cheat Sheet (Add up to 8 things)</span>
+
+1. Atentamente
+2. Cultura laboral - cultura de trabajo, normas laborales
+3. Jóvenes - quienes inician su carrera; los recién graduados; los perfiles júnior, los trabajadores más jóvenes
+4. Oportunidad - ocasión, posibilidad, momento, chance, coyuntura (***)
+5. Beneficios - ventajas, aportaciones positivas, aspectos favorables
+6. Tiempo ahorrado / repercutir en
+7. Seniores es un anglicismo - usa veteranos o con mayor experiencia
+8. Llegar al siguiente nivel también es un anglicismo - usa ascender profesionalmente o progresar en sus carreras
 </aside>
 
 <section class="writing-section">
