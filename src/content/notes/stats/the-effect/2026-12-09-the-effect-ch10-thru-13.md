@@ -238,7 +238,3 @@ For causal inference, as long as we have included the factors that are related t
 
 - It represents the average value of the outcome when all covariates are zero. Of course, all covariates being zero could be a really weird (or implausible) set of values, depending on your dataset, so we can just think of it as a "baseline" for your regression, even if it may not be super interpretable.
 - If we want the intercept term to become more interpretable, one common approach is to mean-center continuous predictors. This will then make the intercept represent the average outcome at the "average" value of every predictor for the reference group (all categorical / dummy / binary variables = 0). That also might not make sense, but might make more sense - depends again on your dataset and your intended use case!
-
-$$
-testtest
-$$
