@@ -238,3 +238,93 @@ For causal inference, as long as we have included the factors that are related t
 
 - It represents the average value of the outcome when all covariates are zero. Of course, all covariates being zero could be a really weird (or implausible) set of values, depending on your dataset, so we can just think of it as a "baseline" for your regression, even if it may not be super interpretable.
 - If we want the intercept term to become more interpretable, one common approach is to mean-center continuous predictors. This will then make the intercept represent the average outcome at the "average" value of every predictor for the reference group (all categorical / dummy / binary variables = 0). That also might not make sense, but might make more sense - depends again on your dataset and your intended use case!
+
+**Why can't OLS support perfect multicollinearity in the predictors?**
+
+- Because this makes the parameters unidentifiable - infinitely many combinations of the same predictors can produce the same output.
+- High multicollinearity is also problematic because it causes numerical instability (from inverting a near singular matrix) and it explodes the variance in the coefficient estimates.
+
+**What is an F-test used for?**
+
+- An F-test is used to compare OLS models with nested predictors and make a statement about whether or not the two models (sets of predictors) are different in a statistically significant way (in improving the model's fit on the outcome).
+
+**Regression interpretations on polynomials and interactions**
+
+- When interpreting polynomials and interactions, we often have to interpret multiple coefficients together to make sense of the relationship with the outcome. You can't "hold everything else constant" anymore, because multiple predictors are directly related with each other, and the marginal effect (slope) of a change in an input is often a combination of multiple coefficients.
+- To interpret marginal effects for continuous variables, you can also take the first partial derivative with respect to the predictor being changed.
+
+**Why not use polynomials all the time**?
+
+- The model may not call for it; apart from that, they may not add much additional value.
+- This can lead to overfitting, which is problematic if our goal is generalization. High-order polynomials can behave particularly weird near the end ranges of our predictors.
+- *How should you decide to use a polynomial?*
+    - Understand or have a hypothesis about the data generating process / relationship between the predictors and the outcome.
+    - Examine the residuals or outcome values for polynomial structure.
+    - As a general rule of thumb, you typically don't want to go beyond cubic unless there's a really good reason to.
+    - *Hierarchy principle.* If you have a higher-order polynomial, you should almost always also have all lower-order terms in your model as well.
+    - You can also use variable selection procedures, e.g. *LASSO*.
+
+**Notes on logarithm transformations**
+
+- Natural log (ln) transformation is often used with right-skewed predictors. Left-skewed variables are less common, but you can handle them with squaring/cubing, or reflecting the data and then applying a "right-skew" transformation. This can help the data behave better with regression, by spreading out tightly clustered values while pulling in high-leverage (extreme) values.
+- On top of transforming variables to adjust for variance and observation leverage, we should think about what relationship we expect for the predictor to have with the outcome. Applying a logarithm can transform a multiplicative relationship to be additive (and match our OLS model shape). Common shapes:
+    - Log-log: power-law / elasticity shapes - $X$ is in the base ($X^\beta$)
+    - Log-level: exponential growth - $X$ is in the exponent in relation ($e^{\beta X}$) to $Y$
+    - Level-log: diminishing returns - logarithm is applied only to transform $X$
+- The logarithm transformation can't handle zero values - how do we deal with this?
+    - Transform by adding 1 to the predictors with zero values - simple, but not really recommended - hard to interpret.
+    - Use the square root transformation instead - pulls down large observations, but not as much as the log. Loses the percent increase interpretation.
+    - Use the **inverse hyperbolic sine transformation** - $\ln (x + \sqrt{x^2+1})$ - usually recommended - preserves logarithm properties for reasonably large values (above 10).
+- Actually, all of the above workarounds lose the percentage-increase interpretation, because these don't really work with zero-predictor values by nature.
+
+**Winsorizing**
+
+- Popular in finance - the practice of capping extreme distributions by replacing values beyond a chosen threshold (e.g., below the 1st percentile or above the 99th percentile) with the value at that cutoff percentile.
+- Works well because it maintains observation count and ordering while controlling a bit for observation leverage.
+
+**Variable standardization**
+
+- This changes the interpretation of the baseline. Demeaning allows us to interpret the intercept baseline as the "mean" value of the predictors. Standardizing (dividing by the standard deviation) allows us to think in terms of standard deviation increases instead of unit increases. This can help when predictor units are at vastly differing scales.
+
+**Notes on interactions**
+
+- Interpret them with care; include them intentionally - don't go fishing for effects without having a hypothesis about why you're including an interaction in your model.
+- Interaction effect estimates are noisy - we are basically combining the effect of two noisy things (the individual effect estimates) and trying to understand the difference. Interaction effects are extremely hard to measure in small samples. Noisy estimates are problematic because they are more likely to be spurious (even if significant, due to sampling variation).
+
+**Nonlinear regression**
+
+- Basic linear functions in the predictors such as ($\beta_0 + \beta_1 X$) have at least two behavioral constraints by definition: they change smoothly with respect to changes in the predictors (no discontinuities or stepwise changes), and they continue forever in either direction (no ceilings or floors). 
+- When real-world data has sharp thresholds, saturation ceilings, or complex curves, nonlinear regression (or flexible basis functions like step functions and splines) is more appropriate.
+- The type of nonlinear regression we choose is usually based on the outcome variable.
+    - Binary: probit or logit models
+    - Count: Poisson models
+    - Categorical (multi-outcome): multinomial logit or probit models
+    - Censored data: tobit models
+- Sometimes people still use OLS for these cases, because each other type of regression comes with its own set of assumptions, and are sometimes more difficult to compute numerically (OLS has a closed-form solution, making computation more straightforward under most cases).
+    - As one example, unmodeled heteroskedasticity will result in wrong coefficient estimates in probit or logit models, and may be more difficult to diagnose than using OLS with a binary outcome, where heteroskedasticity will show up in the residuals by guarantee.
+    - Using OLS with a binary outcome is called a **linear probability model**.
+- While people use linear probability models, the main argument against doing so is that strange things can happen when we are estimating a model that (we know) is the incorrect model, in unpredictable ways. There is also no guarantee that OLS comes up with the correct effect estimates under an incorrect model.
+- *A key difference between OLS with nonlinear terms and nonlinear regression*
+    - In OLS with nonlinear terms, the nonlinear effect is mediated by values of *the predictors* $X$.
+    - In nonlinear regression, the nonlinear effect is mediated by *the predicted level of the outcome* $E[Y|X]$.
+
+**Generalized linear models**
+
+- A linear model that runs its linear index through the inverse link function $F$ in order to produce a prediction: in a logit regression, $F^{-1}$ is the logit function, in probit regression, $F^{-1}$ is the probit function, etc.
+- By representing the relationship as 
+
+$$
+F^{-1}(E[Y|X]) = X\beta
+$$
+
+we can interpret the coefficients similarly to how we would in OLS.
+
+Logit link function:
+
+$$
+F(x) = \frac{e^x}{1+e^x}
+$$
+
+The probit link function is $\Phi(x)$, where $\Phi$ is the CDF of the standard normal distribution.
+
+**Why your standard errors are probably wrong**
