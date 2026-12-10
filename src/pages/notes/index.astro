@@ -2,17 +2,15 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const allProjects = await getCollection('projects', ({ data }) => !data.draft);
+const allNotes = await getCollection('notes', ({ data }) => !data.draft);
 
-// Optional display titles & ordering for project types
-const projectLabels: Record<string, string> = {
+const noteLabels: Record<string, string> = {
   spanish: 'Spanish Writing Practice',
   'local-rag': 'Local RAG Experiments',
   'stats-notes': 'Statistical Modeling & Causal Inference',
 };
 
-// Group entries by first path segment (e.g., "spanish/w1" -> "spanish")
-const grouped = allProjects.reduce<Record<string, typeof allProjects>>((acc, entry) => {
+const grouped = allNotes.reduce<Record<string, typeof allNotes>>((acc, entry) => {
   const [category] = entry.id.split('/');
   acc[category] ??= [];
   acc[category].push(entry);
@@ -23,13 +21,13 @@ for (const category of Object.keys(grouped)) {
   grouped[category].sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
 }
 ---
-<BaseLayout title="Projects">
-  <h1>Projects</h1>
+<BaseLayout title="Notes">
+  <h1>Notes</h1>
 
   {Object.entries(grouped).map(([category, entries]) => (
-    <section class="project-group">
-      <h2>{projectLabels[category] ?? category}</h2>
-      <ul class="project-post-list">
+    <section class="note-group">
+      <h2>{noteLabels[category] ?? category}</h2>
+      <ul class="note-post-list">
         {entries.map((entry) => {
           const formattedDate = entry.data.date.toLocaleDateString('en-US', {
             year: 'numeric',
@@ -39,7 +37,7 @@ for (const category of Object.keys(grouped)) {
 
           return (
             <li>
-              <a href={`/projects/${entry.id}`}>{entry.data.title}</a>
+              <a href={`/notes/${entry.id}`}>{entry.data.title}</a>
               <span class="post-date"> — {formattedDate}</span>
             </li>
           );
