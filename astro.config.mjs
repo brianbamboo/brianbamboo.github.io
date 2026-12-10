@@ -8,10 +8,6 @@ export default defineConfig({
   site: 'https://brianbamboo.github.io',
   markdown: {
     processor: unified({
-      shikiConfig: {
-        theme: 'dracula',
-        wrap: true,
-      },
       remarkPlugins: [remarkWordCount, remarkMath],
       rehypePlugins: [rehypeKatex],
     }),
