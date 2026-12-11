@@ -29,7 +29,7 @@ Escriba un artículo de opinión para ese mismo blog. En su texto deberá:
 2. Actuar instead of tomar acción
 3. Avanzar a ciegas
 4. Maneras significativas
-5.
+5. Recaer en
 6.
 7.
 8. 
