@@ -25,10 +25,10 @@ Escriba un artículo de opinión para ese mismo blog. En su texto deberá:
 <aside class="cheat-sheet">
   <span class="box-label">Cheat Sheet (Add up to 8 things)</span>
 
-1.
-2.
-3.
-4.
+1. No solo... sino también
+2. Actuar instead of tomar acción
+3. Avanzar a ciegas
+4. Maneras significativas
 5.
 6.
 7.
