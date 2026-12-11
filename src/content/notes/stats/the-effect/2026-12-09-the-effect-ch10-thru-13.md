@@ -435,6 +435,19 @@ $$
 
 **Penalized regression**
 
-- Ridge regression
-- LASSO
--
+What do we do when we have two many candidates for inclusion as controls? How can we perform variable or model selection with a principled approach?
+
+- One way is penalized regression. This takes the objective of OLS (minimizing the sum of squared residuals) and also adds a penalty term $\lambda F(\beta)$ that encourages us to penalize large values of beta coefficients in some way. 
+- This is a trick originating from machine learning, usually with the goal of out-of-sample-prediction, but we can also use it for model/variable seletion.
+- Ridge regression = penalized regression with an L2-norm penalty function; LASSO = penalized regression with an L1-norm penalty function.
+- A large value of $\lambda$ increases shrinkage of the $\beta$ coefficients.
+- You can apply penalties to not only OLS, but any regression method, such as logit or probit.
+- **LASSO** works more effectively as a variable selection operator because its penalty function tends to send a lot of coefficients to zero.
+    - In the context of causal inference, note that we don't always want LASSO to perform automatic variable selection - we can avoid this by telling LASSO to always include certain variables in the model, or to add our required variables back in even after LASSO drops them.
+- Because LASSO shrinks variable effects, note that it also returns biased coefficients when it comes to causal inference. This means that for causal inference, a better approach is two-step: use LASSO to select variables in a principled way, and then run OLS on the selected variables so that coefficients are unbiased (given the assumptions).
+- *Variables must be standardized before performing LASSO* - this is because the scale of the coefficient is sensitive (in OLS, inversely proportional) to the scale of the variable.
+
+**How do you choose $\lambda$ for LASSO?**
+
+- You can set this manually, or choose it through cross-validation. 
+- Using the cross-validation approach means that across a grid of $\lambda$ can optimize for the $\lambda$ that gives us the best out-of-sample prediction performance.
