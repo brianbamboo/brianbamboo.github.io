@@ -419,9 +419,19 @@ $$
 
 **Additional regression concerns - measurement error**
 
--
--
--
+- *Measurement error*, also known as *errors-in-variables*, is error from when a variable in our data is an inexact representation of the true variable or *latent value*, due to measurement, imprecision, or using a proxy.
+- *Latent value / latent variable* - a value or variable that is part of our model, but unobserved.
+- *Classical measurement error* in a predictor attenuates effects because it increases variances in the predictor $Var(X)$ while not affecting the $Cov(X, Y)$.
+    - In order to fix this, some people just treat the coefficient estimate as a lower bound (or upper bound for negative effects), assuming attenuation due to measurement error.
+- Measurement error in $Y$ can also exist, but gets wrapped up into our residual error term in regression, so it's not as concerning as measurement errors in $X$.
+- *Non-classical measurement error* - when the error is related to the value of $X$. One example is binary variables, where the value of the variable constrains the possible values of the measurement error. With continuous variables, we could expect certain ranges of values to have higher measurement error than other ranges. Note that without context, this can appear as a form of heteroskedasticity, but the nuance between measurement error and classical heteroskedasticity is the source of the imprecision.
+    - Heteroskedasticity is not interpreted to bias $\hat{\beta}$ because we interpret the value as precise, but we interpret measurement error as biasing $\hat{\beta}$ because we interpret the observed value as imprecise or erroneously reported in some way. In order to differentiate between the two, we *need context* as to what would cause heteroskedasticity vs. measurement error.
+- When you suspect measurement error exists it's **extremely important** to clarify whether we suspect it to be *classical* (independent of $X$) or *non-classical* (related to $X$ in some way), because the way we handle each case is very different.
+    - For more info, see *Measurement Error Models*.
+- *How can we address measurement error?*
+    - Deming regression & Total Least Squares - accounts for error in both X and Y using a known error-variance ratio
+    - General method of moments (GMM) - uses moment conditions built from repeated noisy measurements to estimate parameters consistently without needing the full likelihood
+    - Instrumental variables (IV) - a common approach - uses an instrument correlated with true $X^*$ but uncorrelated with the measurement error. See Chapter 19.
 
 **Penalized regression**
 
