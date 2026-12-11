@@ -407,9 +407,15 @@ $$
 
 **Additional regression concerns - collinearity**
 
--
--
--
+- High levels of collinearity between predictors lead to numerical instability and inflated standard errors.
+- *Why?* While perfect collinearity leads to unidentifiable coefficients, near-collinearity causes the model to overfit coefficients to the few observations that are not collinear (since for collinear observations the model has no way of optimizing). These few observations have undue impact on the coefficient estimates overall, which is the source of the instability and wide standard errors.
+- How to avoid collinearity? Think through your model and why you're adding each predictor in relation to the other variables.
+- **Dimensional reduction methods** can also make sure you're avoiding collinearity. These include:
+    - Latent factor analysis
+    - Principal components analysis
+- **Variance Inflation Factor (VIF)** - Another tool that can help us understand whether there's "too much" collinearity. This is defined for variable $j$ as $1/(1-R_j^2)$, where $R_j^2$ is the $R^2$ from regressing $j$ on all the other variables in the model. If $j$ is explained well by the other variables in the model, there exists multicollinearity and VIF will increase proportional to the degree of multicollinearity.
+    - VIF > 5 or VIF > 10 are a common rule of thumb for removing a variable from a model for disproportionate multicollinearity.
+    - However, we shouldn't use cutoffs blindly - we should think about what we're trying to answer and whether this variable is necessary to keep in the model in relation to our research question or not.
 
 **Additional regression concerns - measurement error**
 
