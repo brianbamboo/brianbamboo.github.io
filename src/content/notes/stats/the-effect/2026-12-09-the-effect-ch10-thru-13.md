@@ -435,6 +435,6 @@ $$
 
 **Penalized regression**
 
--
--
+- Ridge regression
+- LASSO
 -

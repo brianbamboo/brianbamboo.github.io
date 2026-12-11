@@ -9,3 +9,7 @@ draft: false
 ### Chapter 16 - Fixed Effects
 
 Test
+
+### Chapter 17 - Event Studies
+
+### Chapter 18 - Differences-in-Differences
