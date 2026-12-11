@@ -78,11 +78,11 @@ After getting through the recruiter screens and seeing the next invites pop up o
 
 Even though I had expressed my excitement to get back to the work in those recruiting screens (naturally), I realized that the sense of dread was originating from somewhere deeper. For the first time, I felt the hint of some clarity - I saw myself walking onto a conveyor belt that was headed somewhere that I didn't want to go, and I realized I needed to get off.
 
-### When does a life stop being your own?
+## When does a life stop being your own?
 
 Over Thanksgiving, I spent some time reflecting, and tracing the trajectory of my career. 
 
-I had graduated from UCLA and gotten a job as a junior consultant, conducting market research and helping to put together presentations. I had found that job incredibly unfulfilling so I left it, with another job lined up. A few months later, through a friend's referral, I started another entry-level position as a digital marketing manager doing paid search.
+I had graduated from UCLA and gotten a job as a junior consultant, conducting market research and helping to put together presentations. I had found that job incredibly unfulfilling so I left it after six months, without another job lined up. A few months later, through a friend's referral, I started another entry-level position as a digital marketing manager doing paid search.
 
 It was in that job that I found that I had a deep interest in the subject of statistics - I confirmed this through taking free online courses on machine learning and linear algebra. This sort of came out of nowhere, but it was the first time I'd *ever* had a sense of something that I was passionate about - and so I applied to master's programs in statistics.
 
