@@ -387,10 +387,23 @@ $$
 
 **Additional regression concerns - sample weights**
 
-- 
--
--
--
+- In real life, survey samples are rarely drawn truly at random. Some people are easier to survey than others. In addition, some sampling methods don't even try to sample at random, instead sampling based on convenience, location, or any number of other characteristics. 
+- When this happens, we want to reweight our *biased* sample so that it is more representative of the population we are hoping to study, in particular if our sampling methods produced a sample that differs from our population of interest.
+- This is **weighted least squares**, which is generalized form of OLS with weights, where coefficient estimates are:
+
+$$
+\hat{\beta} = \frac{\Sigma_i w_i (X_i -\bar{X_w})(Y_i - \bar{Y_w})}{\Sigma_i w_i (X_i - \bar{X_w})^2}
+$$
+
+- In OLS, $w_i$ is any constant $c$.
+- **Inverse probability weighting (IPW) / survey sampling weights** - In weighted least squares for sampling adjustments, we weight each individual by the inverse of the probability that they were included in the sample. For example, if we know the population ratio of men to women is 500 to 500, but our sample contains 70 men and 30 women, we would weight men by 500/70 = 7.143 and weight women by 500/30 = 16.667.
+- **Frequency weighting** - Another reason to use sample weights is when working with *aggregated data*. When you don't have individual data but you're interested in understanding effects on the individual level, you can weight the aggregated data by the number of individuals associated with a particular group - this doesn't return the loss of between-individual variation, but you can at least weight the aggregated values by the number of individuals they represent.
+    - *Ecological fallacy* - by using aggregated data to make statements about the individuals, we are assuming that group-level relationships are extensible to individual-level relationships - this may not be the case.
+- **Inverse variance weighting** - used when we suspect the observations or group means have different variances ($w_i = 1/\sigma_i^2$). When applied to aggregate group means, these will produce the same coefficient estimates as frequency weights, but will calculate standard errors differently. Frequency weights use the unaggregated sample size to compute $\sigma$, while inverse variance weights use the aggregated sample size. Therefore, frequency weighting will always produce smaller SEs.
+    - To recap, inverse variance weighting is versatile, and can be used in a variety of situations where we suspect heteroskedasticity of the error term:
+        - When working with aggregated data and we suspect group means have different standard errors
+        - When working with unaggregated data and we suspect observations have different standard errors
+        - When conducting a meta-analysis and we are combining estimates with different levels of precision (standard errors)
 
 **Additional regression concerns - collinearity**
 
