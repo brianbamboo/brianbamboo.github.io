@@ -311,7 +311,6 @@ For causal inference, as long as we have included the factors that are related t
 **Generalized linear models**
 
 - A linear model that runs its linear index through the inverse link function $F$ in order to produce a prediction: in a logit regression, $F^{-1}$ is the logit function, in probit regression, $F^{-1}$ is the probit function, etc.
-- By representing the relationship as 
 
 $$
 F^{-1}(E[Y|X]) = X\beta
@@ -327,4 +326,86 @@ $$
 
 The probit link function is $\Phi(x)$, where $\Phi$ is the CDF of the standard normal distribution.
 
+**Interpreting GLMs**
+
+- Interpreting GLMs is a little less straightforward than OLS, but can be done relatively easily as long as you use calculus to find the marginal effects. The catch, though, is that the marginal effects are, as mentioned above, never isolated to a particular variable, but also dependent on the predicted value of the outcome for that given set of variables.
+- Two ways to typically go about interpreting GLMs:
+    - Marginal effect at the mean - take the mean of all predictors, predict the outcome, and then calculate the marginal effect at that predicted outcome - *not recommended*, because an observation with the mean of all predictors may not exist!
+    - **Average marginal effect** - calculate each individual observation's marginal effect given their predicted outcome, and then average across all the marginal effects - this is the standard approach.
+        - You can also calculate any number of additional statistics off of this distribution of marginal effects (e.g. median, SD, etc.), making it a more robust approach.
+
 **Why your standard errors are probably wrong**
+
+- We compute standard errors not just to compute the statistical significance of our coefficient estimates, but to understand the sampling distribution of our estimates, which in turn helps us understand:
+    - Plausible range of estimates
+    - Confidence intervals + statistical significance
+    - Plausible/theoretical population distributions
+- However, in order for our standard errors to be valid, **our error term assumptions must be valid** - if not, our standard errors are not correct. The error term assumptions are as follows:
+    - Errors ($\epsilon$) are normally distributed about zero, conditional on $X$ (exogeneity).
+    - Errors are independent and identically distributed (i.i.d.).
+    - Errors are homoskedastic (constant variance).
+- If any of these assumptions are violated, then our standard errors are wrong.
+
+**Fixing your standard errors - heteroskedasticity**
+
+- Sandwich estimator - estimator for the coefficient standard error where in the numerator, each $X$ term's contribution is weighted up or down by some varying scaling factor, instead of a single constant RSE estimate. More specifically:
+
+$$
+Var(\hat{\beta}) =  \frac{\Sigma (X_i - \bar{X})^2 \sigma_i^2}{(\Sigma (X_i - \bar{X})^2)^2} = \frac{\sigma^2}{n \cdot var(X)}, \text{under homoscedasticity }, \sigma_i^2 = \sigma^2
+$$
+
+- Under the sandwich estimator, we drop homoscedasticity, and we set $\sigma_i^2 = w_i^2$, where $w_i$ is some weighting factor.
+- Huber-White estimator - sandwich estimator where $w_i = e_i$, the residual for observation $i$. In effect, this weights observations with larger residuals more in the variation calculation - when residuals are largest at the end range of the predictors, this will tend to increase the standard errors; when residuals are largest near the mean value, this will tend to decrease the standard errors. 
+    - The estimator is heteroskedasticity-robust, meaning the standard error will converge to the true standard error as the sample size grows, in other words, **asymptotically valid and consistent**.
+    - Small-sample fixes: Huber-White can actually refer to a family of estimators HC0-HC3. The estimator described above is HC0. However, software packages often use HC1, HC2, HC3 estimators which have a slightly different $w_i$ weighting factor but also handle small-sample SE underestimation better. (There are also HC4, HC5 estimators, but these are less commonly used.)
+    - HC* stands for Heteroskedasticity-Consistent.
+
+**Fixing your standard errors - correlated errors**
+
+- Correlated errors will also result in underestimating the standard error in normal OLS.
+- To fix this, we must first understand the structure of the correlation.
+- Autocorrelation: we can use **heteroskedasticity and autocorrelation-consistent (HAC)** errors.
+- Newey-West estimator is an extension of the HC0 estimator that adds an additional adjustment for autocorrelation (downweighted cross-terms across residuals and predictors at nearby time lags) to the variance numerator.
+- Spatial autocorrelation - **Conley spatial standard errors** are an estimator to adjust for spatial correlation.
+
+**Fixing your standard errors - hierarchical structure**
+
+- Clustered standard errors - estimators to use when we believe clusters, groups, or hierarchical structure exists.
+- **Liang-Zeger standard errors** - most common form of clustered standard errors, where we specify the grouping when computing the standard errors - this allows us to account for correlation within errors within each grouping.
+    - Work best when you have large numbers of clusters, e.g. over 50. Less than that, and we might want to use **wild cluster bootstrap standard errors**, which are a mix between clustered standard errors and bootstrap standard errors.
+- Because we must specify the groupings, the output is also dependent on us specifying the *right* grouping, or making the right assumptions about how errors are correlated/clustered.
+- One common approach if you don't know the level at which errors should be clustered is to *cluster at the level of treatment*. 
+    - For example, if treatment is assigned at the school level, then cluster errors at the school level. If treatment is assigned at the classroom level, then cluster at the classroom level.
+- Clustering decisions often require a lot of subject matter expertise and context, but can be applied quite flexibly to capture various types of error correlation.
+
+**Bootstrap standard errors**
+
+- Bootstrap is a statistical procedure where you use sampling with replacement to estimate the sampling distribution of a particular statistic.
+- We can use the bootstrap procedure to also estimate **bootstrap standard errors**.
+- Bootstraps don't perform super well on small sample sizes (limits the sampling variability).
+- Bootstraps also don't perform well with extreme value distributions or correlated data.
+
+**Additional regression concerns - sample weights**
+
+- 
+-
+-
+-
+
+**Additional regression concerns - collinearity**
+
+-
+-
+-
+
+**Additional regression concerns - measurement error**
+
+-
+-
+-
+
+**Penalized regression**
+
+-
+-
+-

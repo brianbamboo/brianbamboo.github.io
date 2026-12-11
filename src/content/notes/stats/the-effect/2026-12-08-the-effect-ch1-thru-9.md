@@ -6,17 +6,13 @@ tags: ["reading", "notes"]
 draft: false
 ---
 
-### Chapter 1 - 
+### Chapter 1 - Designing Research
 
+### Chapter 2 - Research Questions
 
-### Chapter 2 - 
+### Chapter 3 - Describing Variables
 
-
-### Chapter 3 - 
-
-
-### Chapter 4 - 
-
+### Chapter 4 - Describing Relationships
 
 ### Chapter 5 - Identification
 
