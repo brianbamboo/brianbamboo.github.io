@@ -196,3 +196,5 @@ $$
     - Compute the model using simulation under random dates, many of which nothing should have happened - we expect the average effect to be zero.
 
 ### Chapter 18 - Differences-in-Differences
+
+**Across within variation**
