@@ -6,7 +6,7 @@ tags: ["reading", "notes"]
 draft: false
 ---
 
-### Chapter 16 - Fixed Effects
+## Chapter 16 - Fixed Effects
 
 **Controlling for unobserved confounders**
 
@@ -62,18 +62,18 @@ $$
 **Clustered standard errors**
 
 - If the error terms are not independent, then OLS will provide incorrect standard errors. For fixed effects, where there are known fixed effects (group structure), it is almost always preferable to use clustered standard errors to mirror the group structure.
--
--
+- TK
+- TK
 
 **Fixed effects in nonlinear models**
 
 - Problems that arise when trying to use a fixed effect in a nonlinear model
-    - 
-    -
+    - TK
+    - TK
 - What can you do instead?
     - Use a linear model with a nonlinear dependent variable (binary or ordinal)
     - Use a nonlinear model that is designed to work with fixed effects (not described in detail here)
--
+- TK
 
 **Advanced random effects**
 
@@ -95,7 +95,7 @@ where $Z_i$ is a set of individual-level variables that determine the individual
 - Because we are modeling $\beta_i$ directly, it allows us to deal with the correlation between $\beta_i$ and $X_{it}$ (e.g. within $Z_i$).
 - In the multi-level structure, $\beta_i$ models the "between group variation", and $Y_{it}$ models the "within group variation".
 
-### Chapter 17 - Event Studies
+## Chapter 17 - Event Studies
 
 **What is an event study?**
 
@@ -195,6 +195,120 @@ $$
 - How can you feel confident about the counterfactual model? One way is the *placebo test*.
     - Compute the model using simulation under random dates, many of which nothing should have happened - we expect the average effect to be zero.
 
-### Chapter 18 - Differences-in-Differences
+## Chapter 18 - Differences-in-Differences
 
 **Across within variation**
+
+- Differences-in-differences is basically an event study, where we have an untreated control group.
+- What do we need to do to close backdoors?
+    - Control for group fixed effects and be left with the "within variation" for each group (closes Group backdoor).
+    - Control for time differences across groups to close the backdoor for Time.
+- In short, this is: $(treated/after - treated/before) - (untreated/after - untreated/before)$
+
+**Untreated groups and parallel trends**
+
+- The most important requirement for differences-in-differences in for the control to satisfy the *parallel trends assumption*.
+- *Parallel trends assumption* - if no treatment occurred, the difference between treated and untreated would remain the same pre- and post-treatment.
+- Main things to check for parallel trends assumption (for plausibility):
+    1. There's no particular reason to believe the untreated group would change around treatment time.
+    2. The treated group and untreated group are generally similar in many ways.
+    3. The treated group and untreated groups had similar trajectories for the dependent variable before treatment.
+- To test the similarity of prior trends, we can apply a *placebo test*.
+- Think about what form of the dependent variable parallel trends should hold for - i.e. the untransformed variable or some transformed version, such as the logarithm.
+
+**Two-way fixed effects**
+
+- The classical approach to perform differences-in-differences is via a two-way fixed effects regression:
+
+$$
+Y = \alpha_g + \alpha_t + \beta_1 Treated + \varepsilon
+$$
+
+- The coefficient on $Treated$ is the differences-in-differences effect (only for OLS - differences-in-differences can be used with nonlinear regression but the coefficient interpretation requires some additional work).
+
+**Test of prior trends**
+
+- Aside from inspecting the trends visually, we can conduct a test of prior trends by running the following regression:
+
+$$
+Y = \alpha_g + \beta_1 Time + \beta_2 Time \times Group + \varepsilon
+$$
+
+- If we reject the null hypothesis that $\beta_2 = 0$, then parallel trends assumption likely does not hold and the test of prior trends fails.
+- Some researchers attempt to add "controls for trends" to the research design, but this risks controlling away some of the treatment effect as well.
+
+**Placebo test**
+
+- Run the differences-in-differences model for a period where we know treatment did not occur.
+- If we find an "effect" for that treatment date, it's likely that the parallel trends assumption does not hold.
+- We can also run the placebo test for multiple treatment dates to obtain a distribution and see where the true treatment date fits in the distribution - this is called *randomization inference*.
+
+**Long-term effects**
+
+- How can we modify differences-in-differences to support *dynamic treatment effects* (increasing or decreasing) over time?
+    - A common way of doing this is to first generate a centered time variable (subtracting the treatment period such that treatment is at $t=0$).
+    - Then, interact the $Treatment$ variable with time indicator variables:
+
+$$
+Y = \alpha_g + \alpha_t + \beta_{-T1} Treated + \beta_{-(T1-1)} Treated + ... \beta_{-1} Treated + \beta_{1} Treated + ... +\beta_{T2} Treated + \varepsilon
+$$
+
+- Keep in mind that in the dynamic effects approach:
+    - The data used to estimate each individual period effect is less than the data used to estimate one aggregate treatment effect - so the precision of our estimates will be worse.
+    - All the estimates are relative to the treatment effect in the reference period $t=0$ - this should be zero, but is not estimated by the regression itself.
+    - The way to present this graphically is with a series of effect estimates (where the effect at $t=0$ is pinned at zero) and confidence intervals.
+
+**Rollout designs and multiple treatment periods**
+
+- When you have staggered rollouts, you can't just apply differences-in-differences naively, because the relative timing of treatment leads to cross-contamination and violation of parallel trends.
+- The Goodman-Bacon decomposition is one way to understand how much of a problem the use of two-way fixed effects is by comparing how much weight the just-treated vs. already-treated comparisons are getting relative to the cleaner treated vs. untreated comparisons.
+
+**Doing multiple treatment periods right**
+
+- Models for dynamic treatment effects can be modified for use with staggered rollout. 
+    - First, they separate out time periods when the effects take place.
+    - Second, they help us understand the plausibility of prior trends and see how the effect changes over time.
+    - Third, because they allow us to see how the effect evolves, they also allow us to separate out violations of parallel trends and fix them.
+- How to modify dynamic treatment effects for staggered rollout (Sun-Abraham):
+    - First, center each group relative to the treatment period.
+    - Next, run the dynamic effects model with centered-on-treatment-time x group membership variables. This allows us to calculate for each treated group, for each centered-on-treatment time period (relative event time), what the treatment effect vs. the never-treated cohort is.
+    - We can then choose to create a weighted treatment effect estimate across the groups in any way we want - the standard way is to weight by group size, among cohorts observed at that relative period.
+- Another method (Callaway-Sant'Anna):
+    - Instead of aggregating the individual staggered estimates into one weighted treatment effect, just estimate a separate treatment effect per individual treatment time.
+    - Use inverse probability weighting to improve the estimate.
+    - Each group-time treatment effect is based on comparing the outcomes of that group-time vs. the never-treated groups (reweighted using pre-treatment covariates if needed).
+    - You can then use these individual group-time treatment effects in various ways: aggregate via weighting, use them to estimate dynamic treatment effects, etc.
+- In the basic setup, there is not really a meaningful difference between the Sun-Abraham and Callaway-Sant'Anna approaches.
+    - Callaway-Sant'Anna handles pre-treatment covariate adjustment better with doubly robust/inverse probability weighting (Ch 14).
+
+**Picking an untreated group with matching**
+
+- Differences-in-differences only works if the comparison group is good - you really need parallel trends to hold.
+- If you have a bunch of untreated groups to choose from, what do you do?
+    - Aggregate them (weight if needed), or match them.
+- The idea behind matching:
+    - Match the untreated groups on pre-treatment covariates (PSM), or produce a set of weights for the untreated groups based on the degree of similarity to the treated groups (IPW).
+- You can also use the synthetic control method:
+    - Match not only on prior covariates, but also on prior outcomes (Ch 21).
+
+**Benefits of matching**
+
+- Matching provides an additional guarantee against backdoors between "becomes a treated group" and "evolution of the outcome in the post-treatment period".
+- More plainly, it's likely that certain groups are treated and others are not *because of certain characteristics* that might have caused parallel trends to be violated *even without treatment* (if observable).
+- While we can't prove this is the case, matching gives us additional confidence that we are performing an appropriate comparison by (theoretically) closing backdoors between treatment and evolution of the outcome.
+- We can go one step further and use **doubly-robust differences-in-differences**.
+
+**Regression to the mean and differences-in-differences**
+
+- Matching can cause problems in DiD when:
+    - We match units from groups with different underlying mean levels on noisy pre-treatment outcomes.
+- Even across a large population, those errors do not cancel out: to match a treated unit's pre-treatment value, matching systematically pulls untreated units from the opposite tail of their own distribution, creating regression-to-the-mean bias when temporary shocks fade.
+- Note the matching problem is only unique to random temporary shocks:
+    - **Random temporary shocks** average out to zero across unmatched groups, unless you match on pre-treatment outcome levels across groups with different permanent averages, which filters the control pool asymmetrically and turns random noise into systematic regression-to-the-mean bias.
+    - **Systematic temporary shocks** (like Ashenfelter's dip) break parallel trends right out of the gate, so they bias plain unmatched DiD as well as matched DiD.
+
+**The unfurling logic of differences-in-differences**
+
+- Slope differences-in-differences: we can use differences-in-differences not just for changes in average outcomes, but also changes in relationships - they use the same overall formulation.
+- You can also perform quantile differences-in-differences to see how a treatment affects the shape (quantiles) of a distribution.
+- There is also a differences-in-differences-in-differences model: DIDID: this is used to help strengthen the parallel trends assumption - this mainly works if treatment affects a geographic or legal area (such as a state or prefecture) but there are known subgroups or subpopulations that are unaffected.
