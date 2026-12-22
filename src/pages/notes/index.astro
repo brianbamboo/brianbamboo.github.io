@@ -5,19 +5,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const allNotes = await getCollection('notes', ({ data }) => !data.draft);
 
 const noteLabels: Record<string, string> = {
-  spanish: 'Spanish Writing Practice',
+  spanish: 'Spanish writing practice',
   'stats/the-effect': 'The Effect',
+  'stats/other': 'Other notes on statistics',
 };
 
 function getGroupKey(entryId: string): string | null {
   if (entryId.startsWith('spanish/')) return 'spanish';
   if (entryId.startsWith('stats/the-effect/')) return 'stats/the-effect';
+  if (entryId.startsWith('stats/other/')) return 'stats/other';
   return null;
 }
 
 const grouped: Record<string, typeof allNotes> = {
   spanish: [],
   'stats/the-effect': [],
+  'stats/other': [],
 };
 
 for (const entry of allNotes) {
