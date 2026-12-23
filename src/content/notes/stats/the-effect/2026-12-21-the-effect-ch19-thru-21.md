@@ -180,21 +180,43 @@ $$
 
 **Way past LATE**
 
-- 
--
--
+- There is a wide literature on approaches to IV estimation that can give ATEs other than LATE. 
+- Two mentioned:
+    1. Heckman/Vytlacil use an approach where you can bin an instrumental variable that takes on different values, and then average the marginal treatment effect distribution to obtain an ATE.
+    2. You can use 2SLS with correlated random coefficients, which try to model unobserved individual variation.
+- The intuition: IV only measures the effect on *compliers* - these two methods try to account for the always-takers and never-takers as well.
 
 **Nonlinear instrumental variables**
 
--
--
--
+- It is highly advised not to use nonlinear regression for 2SLS, because it will not behave the way you expect.
+- You *can* use a linear probability model in the first stage, but this also comes with all the usual downsides of linear probability models.
+- The best approach depends on where you want to model the linearity.
+- For binary treatments, we can use Wooldridge's approach:
+    - First, run a probit on the first stage (regress treatment on the instrument).
+    - Then, use the predicted values in place of the instrument in 2SLS.
+- Another way is to run a "treatment effect regression", which directly estimates both the probit stage and linear second stage at the same time.
+- The main difference between the two: treatment effect regression has a joint normality of errors assumption, while Wooldridge's procedure does not. If the assumption is wrong, treatment effect regression produces biased estimates, while Wooldridge's stays consistent.
+- For binary outcomes, you can use the control function approach:
+    - First, regress the treatment on the instrument and control variables.
+    - Then, regress the outcome on the treatment, control variables, and first-step residuals.
+    - For linear regressions, 2SLS and control function approach will produce the same results.
+    - For nonlinear regressions (i.e. linear first-stage on continuous treatment, probit second stage), the control function will work correctly while 2SLS will not.
+- If *both the treatment and the outcome are binary*:
+    - It's common to use a *bivariate probit model*.
+    - We can use the treatment effect regression approach and estimate two probit models at the same time.
 
 **Okay, you can have a little validity violation**
 
--
--
--
+- What kind of inferences can you still get if validity doesn't hold?
+- Two popular approaches:
+    1. Try to do what you can with a mostly-valid instrument.
+    2. Make up for invalidity by using a large number of instruments.
+- Instead of throwing out the instrument entirely - we can consider *how bad the validity violation is*, and then come up with a range of plausible estimates based on the range of plausible violations.
+    - This is a type of *partial identification*.
+- Another approach to come up with *another assumption* that's more plausible than validity: for example, that correlation exists between the instrument and the second-stage error term, but is smaller than the correlation between the treatment and the second-stage error term. 
+    - If we do this, this also allows to produce a partial-identification range.
+- Obviously, we need to check if our alternative assumptions are plausible - but it's one solution if we know validity seems implausible.
+- In the "large number of instruments" approach, LASSO is used to perform instrument selection and control variable selection - details are not provided here, but know that that's another way that invalidity in IV approaches are handled.
 
 ## Chapter 20 - Regression Discontinuity
 
