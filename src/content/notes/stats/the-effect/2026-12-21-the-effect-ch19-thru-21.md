@@ -220,4 +220,124 @@ $$
 
 ## Chapter 20 - Regression Discontinuity
 
+- Real-life example of a cutoff - San Diego/Tijuana border - at this point median income drops from $50,000 to $20,000.
+- Terminology:
+    - Running variable (also known as a *forcing variable*) - this is the variable that determines whether you're treated or not.
+    - Cutoff - the value of the running variable that determines treatment (or not).
+    - Bandwidth - the width around the cutoff you consider comparable on either side.
+- In real life, a lot of policies are designed with cutoffs in mind.
+- Other cutoff examples, time zones, politics (winning with 50.01% of the vote)
+- To use regression discontinuity, we need to believe that the discontinuity wouldn't be present *without the treatment*.
+- Regression discontinuity is an example of *front-door path isolation* - treatment is isolated through the cutoff.
+
+**How to perform regression discontinuity**
+
+- Steps:
+    1. Choose a method for predicting the outcome on each side of the cutoff.
+    2. Choose a bandwidth (optional).
+- Sharp regression discontinuity - being on either side of the cutoff changes your probability of treatment to 0% to 100%.
+- Fuzzy regression discontinuity - being on either side of the cutoff increases your probability of treatment by a step function, but not to 100% - there is some chance of receiving or not receiving treatment on either side of the cutoff.
+    - An example of a fuzzy discontinuity is retirement age - there is a jump, but not to 100%.
+
+**Assumptions**
+
+- The assumption underlying regression discontinuity is that the cutoff (and thus the treatment) is the only factor that is causing the discontinuity.
+- If there is something else other than the treatment that changes at the cutoff, we may not be measuring exactly what we are intending to (or separate it fromthe effect of other covariates).
+- If we use too wide of a bandwidth, the assumption that the two sides are comparable (i.e. observations on either side far from the cutoff) potentially starts to degrade. This is a tradeoff of less sample vs. comparability.
+- What kind of treatment effect are we calculating? A LATE around the cutoff; a weighted average treatment effect for those on the margin of receiving treatment.
+
+**How is it performed?**
+- Typically, we use heteroskedasticity-robust standard errors.
+- Regression discontinuity intentionally omits control variables - the whole assumption is the assignment around the cutoff is as-good-as-random. Adding controls means you don't believe the assumptions required from regression discontinuity.
+- It's important to select the right functional shape (as it always is in OLS), but has a particular risk of problems in regression discontinuity as higher-order polynomials behave weirdly near the ends of the regression. Therefore, it's not recommended to go past a second-order polynomial.
+- *Local regression* - We can use different kernels, but the high level concept is the regression fits a different set of (weighted) observations for each values of $X$.
+    - *Kernel regression* is if we predict the average at each point.
+    - *LOESS* is the most common type of local regression - it estimates a local linear or local polynomial regression at each point.
+        - Locally estimated scatterplot smoothing
+
+**Uruguay government transfers and political support study**
+
+- This study looks at a poverty alleviation program in Uruguay where a government cut checks to the population at a certain income cutoff.
+- They *predicted* income using a variety of other covariates to decide the cutoff, because income itself may have been easy to manipulate.
+- They then polled people near the cutoff on government support.
+
+**How to do regression discontinuity**
+
+- There is an `rdrobust` function in R that does the following:
+    - Optimally selects the bandwidth.
+    - Implements local regression with polynomial order of choice and a triangular kernel.
+    - Applies heteroskedasticity-robust standard errors by using each observation's nearest neighbors to apply a heteroskedasticity correction.
+    - Applies a bias correction to improve the standard error estimate.
+
+**Fuzzy regression discontinuity**
+
+- In a fuzzy regression discontinuity, we need to use IV to scale the treatment effect to the full size.
+- For example, if treatment rates jump 15% at the cutoff, we can assume that we're only seeing about 15% of the treatment effect (our desired comparison is 0% treatment to 100% treatment).
+- Veteran-mortgage policy example (details not noted here).
+
+**Placebo tests**
+
+- The whole idea of regression discontinuity is that the only thing changing around the cutoff is treatment, so all back doors are closed. How can we test this assumption?
+- Run your model on something that regression discontinuity wouldn't affect (e.g. any control variable).
+- You can test on a list of placebos and report the failed tests (even if by chance!)
+
+**Density discontinuity test**
+
+- What about manipulation? There could be cases when assignment to either side of the cutoff is not random, even if it appears to be.
+- Sometimes the policy is decided in response to knowledge of who will get the treatment at a particular cutoff.
+- Other times, people can manipulate their value of the running variable in response to knowledge of the cutoff (hence why income was predicted in the earlier example).
+- In all of these cases the answer is to understand how both the running variable and the cutoff are determined - are they subject to manipulation by any means?
+- We can perform a test if we suspect indirect control of the running variable:
+    - Check the distribution of the running variable around the cutoff. Does it look like there's a dip on one side that should be on the other side?
+    - A big discontiniuty in the density distribution of the running variable suggests manipulaion.
+- Note that this test does not entirely rule out the possibility of manipulation, it just allows us to understand the plausibility of our assumptions.
+
+**How the pros do it - regression kink**
+
+- You can also use RDD to look at things other than the mean change at the cutoff.
+- The most common thing to look at is the change in the slope of the relationship between the treatment and the running variable.
+- You should think of a regression discontinuity with time as the running variable as an event study, with additional assumptions to verify.
+- RDD can also be used with sliding cutoffs (e.g. increasing unemployment benefits).
+- Differences when modeling treatment kinks:
+    - Optimal bandwidth selection procedures are different.
+    - Estimating a slope requires a lot more observations (around the cutoff) than estimating a jump in mean.
+
+**Cutoffs cut off**
+
+- *Multi-cutoff design* - when the cutoff changes by group, or across regions, or across time.
+- Most common approach is to center the data and pretend there's nothing different.
+- `rdms` function in `rdumulti` package - supports cutoffs where multiple cutoffs give different levels of treatment
+- In geographic regression continuity, there are two running variables (latitude and longitude).
+- In these two/multi-running variable RDDs, you have to pick carefully which cutoff you're comparing against - you can compare against multiple types of cutoffs to construct an "effect curve" of some kind that depends on where you cross the cutoff.
+
+**When running variables misbehave**
+
+- Two potential problems - when the running variable is *too granular*, or when some values are suspiciously more common than others (*heaping*).
+- The coarser the bins of the running variable are, the less plausible/flexible the assumptions of comparability are.
+- *Donut hole regression discontinuity* - drop observations in a narrow bandwidth around the cutoff to clear out "non-random" observations, including heaping as well as manipulated (indirect/direct control) running variables.
+- Another approach to solve heaping is to split the data into "heaped" data and "non-heaped" data and run two separate regression discontinuities.
+
+**Dealing with bandwidths**
+
+- *Efficiency-robustness tradeoff* - the wider the bandwidth, the more observations you have to use (lower standard errors), but the less plausible your assumptions of comparability are (and the more bias you introduce).
+- What can you do?
+    - Pick a range of bandwidths and see how your effect varies.
+    - Let the data pick the bandwidth for you: use cross-validation and predict on the last chunk to determine what bandwidth is the best.
+    - Use the "optimal bandwidth choice" approach, which also requires a bias correction.
+- Picking the right bandwidth is fairly important, but we won't go into much additional detail here.
+
 ## Chapter 21 - A Gallery of Rogues - Other Methods
+
+**It never stops**
+
+**Synthetic control**
+
+**Matrix completion**
+
+**Causal discovery**
+
+**Double machine learning**
+
+//
+
+**Modeling heterogeneous effects**
