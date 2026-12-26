@@ -328,16 +328,70 @@ $$
 
 ## Chapter 21 - A Gallery of Rogues - Other Methods
 
-**It never stops**
-
 **Synthetic control**
+
+- Similar to differences-in-differences with matching.
+- Pre-treatment difference adjustments are not done with regression, but rather by matching.
+- The purpose of matching is to eliminate the prior differences, not to account for the propensity of treatment.
+- After matching, the treated and control group should have basically no pre-treatment differences.
+- Statistical significance is determined by *randomization inference*, i.e. a permutation test.
+- Benefits compared to DiD:
+    - No need to rely on the parallel trends assumption
+    - Makes the process of selecting a control group more disciplined.
+    - Not as sensitive to functional form issues because it doesn't rely on regression.
 
 **Matrix completion**
 
+- Derived from machine learning, works with panel data.
+- Use observed pre-treatment data to predict unobserved pre-treatment values.
+- Worked better than two-way fixed effects on staggered treatment data.
+- Is a super general idea and synthetic control and DiD are just special examples of matrix completion.
+
 **Causal discovery**
 
+- *Causal discovery* is the process of using your data to generate causal diagrams.
+- SGS algorithm
+    - Examine the variables for conditional association to find relationships.
+    - If there is a direct arrow between two variables (in either direction), then there should be a non-zero relationship no matter what variable we control for. So we can try that out.
+    - If a relationship moves to zero because of a set of controls, then there is no direct relationship between them.
+- This is just a concept of how you can use your data to understand possible *equivalence classes* (diagrams that are supported by your data) if you have no idea what your DAG should even look like. If you do have a theoretically understanding, though, that's probably a good place to start rather than using causal discovery.
+
 **Double machine learning**
+
+- Also known as *debiased machine learning*.
+- How double machine learning:
+    - Predict $Y$ using your set of control variables somehow and get the residuals $Y^R$.
+    - Predict $X$ using your control variables somehow and get the residuals $X^R$.
+    - Then, regress $Y^R$ on $X^R$ (residuals from the test set) and get your effect.
+- Basically, instead of using regression to "remove the variability from the controls" you are using "any other machine learning method".
+- Why use machine learning instead of regression?
+     - It can be much better at predicting then regression is - regression has more constraints on functional form, for example, while machine learning can be more flexible through nonparametric approaches (and also hedge against overfitting via train-test sample splits.)
+     - Machine learning methods work particular well with lots of controls (high-dimensional data) and also when the true model has lots of interaction terms of highly nonlinear functional forms.
+     - Conceptually, *if you can predict it with the control variables*, then *it's explainable by the control variables* regardless of whether the prediction is done with regression or something else.
 
 //
 
 **Modeling heterogeneous effects**
+
+- *Hierarchical linear models* are better than interaction terms in regression if your goal is understanding the full extend of variation in an effect across the sample.
+- Regression models an outcome model as varying based on the values of the predictors; hierarchical linear models model coefficients as varying based on the values of predictors.
+- Machine learning is also a great way to estimate heterogeneous effects because of its ability to handle a high number of interactions.
+- Note that these methods are meant to identify the *distribution of the effect*, **after** you have already identified the effect via some more principled approach. They can also be used to identify the distribution of any *non-causal effect*.
+
+**Causal forests**
+
+-
+-
+-
+
+**Sorted effects**
+
+-
+-
+-
+
+**Structural estimation**
+
+-
+-
+-
