@@ -139,7 +139,7 @@ We need to find a *source of exogeneous variation*. **Exogeneous** means that th
 
 4 real differences between RCTs and natural experiments:
 
-- Backdoor can exist. They just need to be controlled for. 
+- Backdoors can exist. They just need to be controlled for. 
 - People don't technically take part in an "experiment" - this data is just interpreted as if it were run as an experiment later.
 - Related to the above, we have no control over the population that participates in the natural experiment - and cannot automatically generalize for the non-participating population (without making some assumptions).
 - Natural experiments will never be "true" randomization - you will still need to state your assumptions and think about plausibility.
