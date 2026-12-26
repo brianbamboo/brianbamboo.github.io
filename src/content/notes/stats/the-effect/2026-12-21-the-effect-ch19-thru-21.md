@@ -380,18 +380,30 @@ $$
 
 **Causal forests**
 
--
--
--
+- It's straightforward to fit a model to predict the outcome for each observation.
+- What if we want to estimate *the effect of X on Y* for each observation? That's tougher (why?).
+- *Causal forests* modify random forests for heterogenous treatment effect estimation.
+    - In a random forest, we choose splits for our data to minimize prediction error.
+    - In a causal forest, we choose spltis for our data to maximize the difference in estimated effect.
+    - The difference is in the *splitting criterion*.
 
 **Sorted effects**
 
--
--
--
+- You can already identify individual treatment effects instead of universal average by interacting treatment with every other control variable.
+- Sorted effects says, instead of just reporting the average treatment effect, report a distribution of all the covariate-specific (or subgroup) treatment effects via this method.
+- Why is this worth mentioning?
+    - The authors derived a way to compute accurate standard errors.
+    - They also introduced methods for comparing who is in different parts of the distribution (specifically, what values and combinations of covariates tend to sit higher or lower in the distribution).
+    - Third, it allows you to summarize heterogeneity in a single dimension (the individual treatment effect distribution) instead of trying to understanding it by every combination of variables (high-dimensional explosion).
+- Sorted effects table are especially powerful when trying to clearly interpret nonlinear regression outputs.
+- Sorted effects table also allows you to audit the predictor values of black-box machine learning models.
+    - Shapley values tell you feature importance in isolation.
+    - The value sorted effects brings is the idea of ranking observations by their treatment effect, and then profiling those or comparing two groups (top/bottom 10%) - profiling can be on SHAP values or on predictors.
 
 **Structural estimation**
 
--
--
--
+- First layer to the structural approach - think about the underlying model and then figure out how to estimate an effect.
+- Structural modeling does not stop at using a DAG to identify control variables and colliders - someone doing structural modeling would also see what kind of statistical model the theory implies - basically, thinking beyond a limited quantity of "regression-like functional forms" and directly defining the statistical equation to fit.
+- This is very technical and mathematical so I'm not smart enough to do it! But it is used more heavily in industrial organization and other economics fields.
+- The main point is you don't stop at a fuzzy "circles and arrows" understanding of the relationship between variables - you go one step further and codify those variables and their relationships mathematically, even if that form is different from one of the out-of-the-box regression shapes.
+- A risk is *misspecification risk* - if your functional form is misdefined.
