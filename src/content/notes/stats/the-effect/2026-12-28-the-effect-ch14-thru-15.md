@@ -1,11 +1,162 @@
 ---
 title: "The Effect - Notes from Chapters 14 through 15"
-date: 2026-12-27T12:00:00
+date: 2026-12-28T12:00:00
 description: "Notes from reading The Effect chapters 14 through 15."
 tags: ["reading", "notes"]
-draft: true
+draft: false
 ---
 
 ## Chapter 14 - Matching
+
+- Why do we match? Because choosing a sample in which there is no variation in a variable $W$ closes any open backdoors that $W$ sits on. 
+- *Matching* is the process of closing back doors between treatment and outcome by constructing comparison groups that are similar according to a set of matching variables.
+- Matching and regression are two different approaches to closing backdoors.
+    - Matching reduces differences in the distribution of the matching variables between control and treatment (reducing or eliminating between group variation). 
+    - Regression minimizes the sum of squared residuals given a set of control variables by choosing the coefficients on the treatment and control variables (control variables are the way that regression controls for between group/predictor-value variation).
+    - Overall, matching is more flexible (less assumptions on functional form and residual distribution) and avoids extrapolation in extreme areas of the predictor distribution as well as areas where the control and treatment groups have no overlap.
+    - However, matching drops unmatched units (shrinking the effective sample size and potentially changing which population the estimate applies to) and typically produces higher variance estimates than regression when the regression model is correctly specified.
+
+**Weighted averages**
+
+- Matching methods create a set of *weights* $w$ for each observation, designed to make the control and treatment groups comparable.
+- We then construct a *weighted mean* to estimate the treatment effect.
+
+**Where do the weights come from?***
+
+- There are many types of **matching procedures**, or ways of generating weights.
+- What they have in common: use a set of *matching variables* to construct a set of weights that *reduces between-group variation* in the matching variables.
+- Example:
+    - Suppose you have a control group that is 500 men and 500 women, and a treatment group that is 80 men and 20 women.
+    - You can create naïve weights as follows:
+        - Control men = 80/500 = 0.16 weight
+        - Control women = 20/500 = 0.04 weight
+    - The reweighted gender balance in control is:
+        - 0.16 * 500 = 80 men
+        = 0.04 * 500 = 20 women.
+    - So now the gender backdoor has been closed! (in this single-variable backdoor toy example. Of course, in real-life there are likely more backdoors to account for.)
+    - This matching procedure produces an ATT (average treatment effect on the treated), by matching the treatment distribution.
+
+**Matching in concept: a single matching variable**
+
+- Choices to make:
+    1. What are our matching criteria (variables)?
+    2. Are we selecting matches (observations) or constructing a matched weighted sample (creating observation weights)?
+    3. If we're selecting matches, how many?
+    4. If we're constructing weights, how will weights decay with distance?
+    5. What is the worst acceptable match?
+
+**1. What will our matching criteria be?**
+
+- Two main approaches - distance matching and propensity score matching.
+- *Distance matching* - observations are similar if they have similar values of the matching variables.
+- *Propensity score matching* - observations are similar if they have similar probability of treatment (treatment propensity).
+- Key difference:
+    - Propensity score *does not* try to balance the matching variables, as long as the overall treatment propensities are similar.
+        - In expectation, this will happen naturally, but it is not a *goal* of the PSM process.
+    - Distance matching *does* apply a penalty for significant differences in any of the matching variables.
+- Note that we are only interested in closing backdoors (variables that affect both the treatment and the outcome).
+    - If we match on variables that aren't confounders, that can harm the estimate.
+        - Controlling for colliders and mediators introduces bias.
+        - Controlling for instruments can increase variance.
+            - Since instruments predict treatment, it will push treatment propensity towards more extreme values and reduce areas of common overlap, which is undesirable for matching.
+            - If unmeasured confounders remain, controlling for the instrument (and removing the quasi-random variation) can amplify the remaining bias by the confounders.
+        - Controlling for outcome-only predictors can reduce variance by explaining extra variation in the outcome. However, including these incorrectly in the propensity score model can introduce extra noise.
+    - If we also fail to include matching variables that are confounders, that can also harm the estimate.
+- Note that *building a propensity score model with a regression approach relies on regression assumptions*, but PSM can also be conducted with a non-parametric model.
+
+**2. Are we selecting matches (observations) or constructing a matched weighted sample (creating observation weights)?**
+
+- Selecting matches - picking control observations to be *in* or *out* of the matched control sample.
+- Constructing a matched weighted sample - for each treated observation, look at all the control observations and weight by distance (e.g. kernel weighting, among other methods).
+- Selecting matches can be more interpretable but less desirable statistically (less stable) than using a weighted approach.
+- If you are using propensity score matching, you should **definitely** use the weighting approach.
+
+**3. If we're selecting matches, how many?**
+
+- Methods: one-to-one matching; *k*-nearest-neighbor matching; radius matching (calipers to limit the distance).
+- Also decide: matching *with* or *without* replacement.
+- The decisions come down to the bias-variance tradeoff:
+    - Including more matches introduces bias (less accurate candidates included and backdoors potentially left open due to less plausible comparability) but reduces variance (more stable estimate, lower sampling variation).
+- For deciding *with* or *without* replacement:
+    - *With* replacement could increase variance but reduce bias (best match to each observation, but less observation independence / effective sample size results in higher sampling variation).
+    - However, one benefit of *with* replacement is the matching is not order-dependent, which is not the case in matching *without* replacement.
+
+**4. If we're constructing weights, how will weights decay with distance?**
+
+- Main approaches to weighting: *kernel-based matching estimators* and *inverse probability weighting*.
+- *Kernel function* - a function that takes a distance as input and outputs a weight.
+    - A popular kernel is the *Epanechnikov kernel*, which is defined as $K(x) = \frac{3}{4} (1-x^2)$ for $x \in (-1, 1)$, where $x$ is the bandwidth-scaled distance $d/h$ ($d$ = distance, and $h$ = bandwidth).
+    - The *Epanechnikov kernel* is also popular because it minimized asymptotic mean integrated squared error, which is the difference between a variable's estimated and actual densities.
+    - Variables should be standardized before calculating distance so the different variable scales do not factor into the difference.
+- After computing the kernel weights, we can then compute a "weighted mean of untreated matches" to compare to each treated observation.
+- *Inverse probability weighting*
+    - Designed for use with a propensity score.
+    - Each observation is weighted by the inverse of the probability that it had the treatment value it had.
+    - Intuitively, this makes the treatment and control group more similar because:
+        - The largest treatment weights go to the treated with the lowest treatment propensity, so we upweight observations that are *most like the untreated group*, and vice versa.
+    - Weighting groups with IPW gives you an *ATE*, instead of just an *ATT*.
+        - In this approach, the treatment weights reweight the treatment group to effectively represent a pseudo-treated full population.
+        - The untreated weights do the same thing to obtain a pseudo-untreated full population.
+        - In the *ATT* example, we only weighted the untreated to match the treated (unchanged) population.
+
+**Inverse probability weighting**
+
+- Weighting is the preferred matching method to estimate causal effects as long as you've got a big enough sample and a flexible way to estimate the propensity score.
+- Downsides:
+    - IPW can be unstable with extreme treatment propensity values (observations can get huge weights and dominate the effect).
+    - One approach to dealing with this is to *trim* extreme propensity values, but this comes with the expected downsides of discarding information.
+    - Another approach is to turn propensity scores into odds ratios ($p/(1-p)$) and then rescale the odds ratios in treatment and control separately so they add up to 1.
+
+**5. What is the worst acceptable match?**
+
+- *Calipers* or *bandwidths* are used to set the maximum distance (or difference in propensity score) allowed for an acceptable match.
+- Usually defined in *standard deviations* of the matching variable or propensity score.
+- In *exact matching* the caliper is set to 0. 
+- In *coarsened exact matching* the caliper is set to a predefined bin width.
+- Selecting the correct caliper/bandwidth is a decision that has a bias-variance tradeoff.
+    - A wider bandwidth has higher potential bias and lower variance, and vice versa.
+- There is literature on *optimal bandwidth selection* that provides methods to select optimal bandwidths based on some optimization criterion (details not provided here).
+
+**Multiple matching variables**
+
+- When matching on multiple variables, you can also use a combination of matching procedures, for example, if trying to understand the effect of a policy change: exact match on industry, but distance or propensity score match on other attributes.
+
+**Distance matching**
+
+- *Mahalanobis distance* - distance between $A$ and $B$ that accounts for both variable scales and correlations between the matching variables via the inverse covariance matrix $\Sigma^{-1}$ (whereas the square root of summed squared differences on standardized variables alone is standardized Euclidean distance).
+
+$$
+D_M(x_A, x_B) = \sqrt{(x_A - x_B)^T \Sigma^{-1} (x_A - x_B)}
+$$
+
+- *Why is it helpful to multiply by the inverse of the covariance matrix?* It keeps our matching procedure from matching multiple times by a latent characteristic that is correlated with multiple predictors. By accounting for the covariance, the intuition is it only matches on a correlated characteristic "once", even if that characteristic shows up in multiple predictors.
+- *Curse of dimensionality*
+    - The more matching variables you add, the further away things seem (the harder it is to find an acceptable match at a fixed bandwidth).
+
+**Coarsened exact matching**
+
+- Instead of collapsing all variables into a single distance variable to match on, we match on every single variable (coarsened matching/bins for continuous variables).
+- Bins need to be constructed carefully, as they can be a way to leave back doors open.
+- This approach is very computationally expensive for high numbers of matching variables but aims for "exact" matching.
+- Treated and control observations are kept only if they have at least one match in the other group; matched treated units get weight 1, and matched control units are weighted by the treated-to-control count ratio within their matching bin combination (scaled by the overall matched control-to-treated ratio).
+    - Note that there doesn't necessarily need to be a "matching" procedure - you can just compute the weight by aggregating the count of treated/untreated in each bin.
+- CEM should not be used with small sample sizes and a large number of matching variables, because it will likely lead to low percentage of matches being found and large percentage of observations being dropped - you should check the match rate (or drop rate) to understand whether you should continue using CEM.
+- CEM is popular in *big data/data science* because there are usually a sufficient number of observations / large sample size. Exact matches are also sometimes called *doppelgangers*.
+
+**Entropy balancing**
+
+- The idea of *entropy balancing* is that instead of 
+-
+-
+
+**Propensity score weighting with multiple matching variables**
+
+-
+-
+-
+
+//
+
+**Assumptions for matching**
 
 ## Chapter 15 - Simulation
