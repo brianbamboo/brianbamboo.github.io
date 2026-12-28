@@ -145,11 +145,40 @@ $$
 
 **Entropy balancing**
 
-- The idea of *entropy balancing* is that instead of 
+- The idea of *entropy balancing* is that instead of aggregating and matching, we *enforce restrictions* on the distance between treatment and control based on *moment conditions* (mean, variance, skew, etc.).
+- Sort of like "the method of moments but for matching".
+- The idea is to set up a Lagrange multiplier and solve the weight-searching problem - a straightforward idea, but implementation can be complex.
+- The main benefits of entropy balancing as an approach are that the matching criteria are directly specified (and solved for). In PSM, you need to iteratively match and check for balance, etc. However, both are still subject to the same causal DAG assumptions.
+
+**Propensity score weighting with multiple matching variables**
+
+- While you can use the propensity score to *match*, modern advice is to directly use *inverse probability weighting*.
+- How should we estimate the propensity score?
+    - Typically this is done via logit and probit regression, but any nonparametric method can also be used.
+    - Anything that is a backdoor between TreatmentPropensity and Outcome should be included in the propensity model.
+    - To validate a propensity score model, you can run a *stratification test*: within bins of TreatmentPropensity, are matching variables still related to the treatment?
+        - If the propensity score model captured treatment assignment well, then within bins there should be no more link between matching variables and treatment (matching variables should be balanced across control/treatment within each bin).
+        - If the stratification test reveals imbalance (and bin width is specified correctly), there is something wrong with the propensity score specification.
+- When to use a non-regression based method for PSM?
+    - Whn we expect high degrees of nonlinearity and high dimensionality (for matching variables).
+    - Lots of candidates, but *high dimensional propensity score estimation* is a good tool.
+    - Machine learning is also good at predicting stuff with a lot of dimensions/variables - two common methods are *regularized regression* and *boosted regression*.
+
+//
+
+**Assumptions for matching - conditional independence**
+
+-
 -
 -
 
-**Propensity score weighting with multiple matching variables**
+**Assumptions for matching - common support**
+
+-
+-
+-
+
+**Assumptions for matching - balance**
 
 -
 -
@@ -157,6 +186,6 @@ $$
 
 //
 
-**Assumptions for matching**
+**Estimation with matched data**
 
 ## Chapter 15 - Simulation
