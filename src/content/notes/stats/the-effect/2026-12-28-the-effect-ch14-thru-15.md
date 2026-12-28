@@ -164,28 +164,57 @@ $$
     - Lots of candidates, but *high dimensional propensity score estimation* is a good tool.
     - Machine learning is also good at predicting stuff with a lot of dimensions/variables - two common methods are *regularized regression* and *boosted regression*.
 
-//
-
 **Assumptions for matching - conditional independence**
 
--
--
--
+- In addition to regression assumptions (when using a regression method for propensity score modeling), the main assumption that applies in matching is the *conditional independence assumption* - this says that the set of matching variables we've chosen is enough to close all back doors.
 
 **Assumptions for matching - common support**
 
--
--
--
+- *Common support* is the assumption that there are appropriate (and *substantial*) control observations to match each treated observation against and vice versa, whatever matching method you choose.
+- Common support is fairly easy to check for - you can compare matching variable distributions or propensity score distributions between control and treated. The distributions themselves don't need to match, because you can reweight - but if there are no observations in a particular band, that's a potential problem (poor comparability and/or dropped observations), or if there are few observations, that could lead to higher sampling variation.
+- In propensity score matching, we should also check that propensity scores aren't bunched near 0 or 1, as well (leading to extreme inverse probability weights).
+- We can also check for match rate/drop rate in addition to comparing the distributions to understand how big of an issue we're encountering (or not).
+- A common practice is to limit the matched data to the range of common support, but again, the amount of dropped data under this constraint should be taken in account.
 
 **Assumptions for matching - balance**
 
--
--
--
-
-//
+- *Balance* is the assumption that our approach to selecting a matched group has closed back doors for the variables that we are interested in. In the real world, we'll never get *perfect* balance. So how do we check if balance is *good enough*?
+- In terms of how to do it - we can check for balance, and if it's violated, we can go back to the matching procedure - so it's an *iterative process*.
+- *Balance table* - a common way of checking for balance. Compare means and standardized mean differences before and after matching, and also report the p-value from a difference in means test. We should expect no significant difference in means for "good" balance. We can also run a *Kolmogorov-Smirnov (K-S) test* to compare the distributions.
 
 **Estimation with matched data**
+
+- While calculating the weighted mean is easy, standard errors are not, because uncertainty from estimating weights for the matching method is not captured; we need to adjust for this so the standard errors are accurate.
+- This is complex and typically we should rely on the matching software to adjust for us.
+- An exception is the *bootstrap standard error* which can be applied to matching estimates. We can re-sample with replacement and run our matching procedure many, many times to obtain an empirical distribution of the estimate uncertainty. However, bootstrap standard errors are only advisable when we are conducting "weighted observation" matching, and not "selecting observations in/out" matching.
+
+**Combining matching and regression**
+
+- You can run a regression on matched data and include the propensity score in the model. However, in general IPW is preferred because it doesn't assume a functional form between treatment and outcome; the downsides of using the wrong functional form in regression are high compared to the benefits. 
+- If you want to carve the treatment effect up with interaction terms, outcome regression generally handles this more smoothly than vanilla IPW, because IPW may encounter cells with tiny numbers of observations compared to regression which smooths the relationship.
+- *Doubly-robust estimation* is the preferred way of combining IPW and regression, and it takes the best of both worlds - if just one of the regression model or propensity score model is misspecified, the model will still work (unless both are misspecified.)
+    - This is a characteristic of one of any number of *doubly robust estimators* - not just one.
+- *Wooldridge doubly-robust estimator* procedure:
+    - Estimate propensity score $p$ and obtain the inverse probability weights.
+    - Estimate the outcome regression using only treated observations, with the matching variables as covariates and IPW as weights (weighted regression).
+    - Repeat only using untreated observations.
+    - Produce predictions for "treated" and "untreated" on the whole sample using the two outcome regressions.
+    - Compare the predictions to estimate the causal effect; use bootstrap to obtain standard errors (or the Wooldridge heteroskedasticity-robust errors described in Wooldridge (2010))
+- *Augmented inverse probability weighted estimator (AIPWE)*
+    - Main difference from Wooldridge - include an augmented term in the final weighting that adjusts the results based on the degree of misspecification.
+- *Entropy balancing* - already discussed above, is doubly-robust - even though the forms are not defined explicitly, a *log-linear* form is implied for the treatment odds model and a *linear* form is implied for the outcome regression. As long as one of those is correct, entropy balancing will produce the correct effect.
+
+**Matching and treatment effects**
+
+- One cool thing is that matching can give you just about any treatment effect average you want.
+- Matching by selecting observations to compare to treated gives you an ATT.
+    - While regression gives a *variance-weighted* treatment effect, matching gives a *distribution-weighted* treatment effect.
+- Matching by standard IPW gives you an ATE, though you can adjust weights to produce other kinds of treatment effects.
+
+**Getting other treatment effects from matching**
+
+- To get an ATUT, just reverse the matching procedure.
+- You can then weight the ATT and ATUT to get the ATE, or just use standard IPW as already mentioned.
+- To get ATT using IPW, weight the untreated group by $p/(1-p)$. For ATUT, weight the treated group by $(1-p)/p$.
 
 ## Chapter 15 - Simulation
