@@ -218,3 +218,16 @@ $$
 - To get ATT using IPW, weight the untreated group by $p/(1-p)$. For ATUT, weight the treated group by $(1-p)/p$.
 
 ## Chapter 15 - Simulation
+
+- *What is simulation?* The process of using a random process that we have control over to produce data and statistics that help us understand, summarize, and describe the process.
+- Because you control all the inputs, you know what the model should output (and can use any unexpected output to debug).
+- Simulation is a great first way to check if a tool or method makes sense before diving into it with real, messy data.
+- Simulation is particularly powerful to understand *sampling variation and standard errors*.
+- Simulation also helps us understand *how robust an estimation method is to violations of its assumptions*.
+
+** Specific cases of creating data**
+- To create panel data, create an individual-data set (with individual predictors) with an individual-time data set (with time predictors) and merge/cross the two when creating the outcome variable $Y$.
+- Heteroskedasticity - *vary the variance* by observation*, usually by making the variance depend on the predictor values - make sure it is not set to a constant value.
+- Clustered data - create a clustered error term at the group level to add to the outcome *in addition* to the *random error term*.
+
+**The Old Man and the C**
