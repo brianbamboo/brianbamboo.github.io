@@ -230,4 +230,42 @@ $$
 - Heteroskedasticity - *vary the variance* by observation*, usually by making the variance depend on the predictor values - make sure it is not set to a constant value.
 - Clustered data - create a clustered error term at the group level to add to the outcome *in addition* to the *random error term*.
 
-**The Old Man and the C**
+**Power analysis with simulation**
+
+- *Why is it a good idea?* Really tiny effects are hard to find - we need higher $var(X)$, lower $var(\varepsilon)$, higher sample size $N$, and less correlation between X and the controls.
+- Low power means not only "you won't find the real effect", but also that "the effects you find are more likely to be false or inflated".
+- This is because low power implies you don't have sufficient sample size to detect an effect relative to the effect you expect. Because of the small (relative) sample size, sampling variation (noise) is also likely to be disproportionate. So the ratio of signal to noise will be lower, and significant effects are more likely to be noise-driven than in high-power studies.
+- Prediction error is mainly about how much Y varies with the "total variation" represented by all the predictors. 
+- The coefficient standard error is about maximizing "uncorrelated variation" with other predictors which aids in coefficient identification. The more correlated predictors are, the less certain we are about the split of the effect.
+
+**Power analysis summary**
+
+- Power analysis depends on 4 key pieces (5 including power):
+    - The true effect size (unobserved)
+    - The amount of variation in the treatment (not shared with controls)
+    - The amount of unexplained variation in the outcome $Y$ (aka residual noise)
+    - The sample size
+- With these 4 pieces, we can compute the power. Or hold any other 4 variables constant and solve for the fifth.
+- Intuitively:
+    - True effect size = a higher magnitude effect is easier to distinguish from another (easier to be statistically different)
+    - Variation of the treatment = the information provided by the treatment about the signal = more variation is better
+    - Residual noise = the random noise that competes with the signal = less noise is better
+    - Sample size = more sample is more information = higher is better
+- Statistical power = true positive rate.
+
+**Bootstrap simulation**
+
+- Sampling with replacement - can be done on real data.
+- Bootstrap follows some basic assumptions - if the data is clustered, use the clustered bootstrap, if the error terms are correlated, there needs to be adjustments.
+- *Bias correction in bootstrap procedures* - BCa confidence intervals look at the proportion of times that a bootstrap estimate is lower than the non-bootstrapped estimate and the skew of the distribution and then generate CIs that account for this, which can be used for hypothesis testing.
+
+**Bootstrap variants**
+
+- *Clustered bootstrap* - use with clustered or panel data.
+- *Block bootstrap* - same as clustered bootstrap with a different name by convention when resampling on time series data.
+- *Residual resampling* - run the model to obtain the residuals, lock X and then resample the residuals to see how it changes the model.
+    - One way of answering the question "how sensitive is our model to noise?"
+    - As opposed to the normal bootstrap that answers "how sensitive is our estimate to the data"?
+- *Wild bootstrap* - works with heteroskedasticity as well as clustered data.
+    - Follow the general outline of residual resampling, but first transform + multiply the residuals before estimating and iterating.
+    - There are a few choices for transformation function - Martin (2017) - Wild Bootstrap - is a recommended introduction.
