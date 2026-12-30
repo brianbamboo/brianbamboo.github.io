@@ -102,6 +102,12 @@ draft: true
 
 **Nonexistent moments**
 
+- There exist pathological distributions where the mean and variance do not exist, mainly fat-tailed distributions - commonly showing up in *power law distributions*.
+- These are problematic because 1. a lot of statistical methods rely on *defined moments* and 2. fat-tailed distributions are noisier.
+- Logarithms are the typical way of "normalizing" fat-tail skew, but they also only go so far.
+- Another way to handle is *quantile regession* that tries to predict a percentile instead of a mean; this is more robust to fat-tailed distributions.
+- If we have an idea of *which* power law distribution we are working with (there are many - Pareto, Lomax, Cauchy, Student-t, log-normal), we can use maximum likelihood to help us estimate the model.
+
 **The treatment mystery**
 
 - In observational studies, if we have two comparable groups, then why do these units have differences in treatment at all?
