@@ -39,9 +39,10 @@ Let's say we roll out a feature to 100% of the population without randomization.
 When running PSM:
 - Use pre-adoption covariates.
 - Align time windows (risk-set/time-dependent matching).
-- Check covariate balance before matching.
+- Check covariate balance before and after matching.
 
 Examples:
-    - App-version or platform lag - differences-in-differences IV
-    - Eligibility cutoffs - fuzzy regression discontinuity - local IV
-    - Accidental outages or caching delays - natural encouragement design
+
+- App-version or platform lag - differences-in-differences IV
+- Eligibility cutoffs - fuzzy regression discontinuity - local IV
+- Accidental outages or caching delays - natural encouragement design
